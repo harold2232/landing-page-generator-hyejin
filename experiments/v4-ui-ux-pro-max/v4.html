@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[v4] UI/UX Pro Max design system — Menopause package</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Varela+Round&display=swap">
+<style>
+/* UI/UX Pro Max 추천 디자인 시스템을 그대로 적용 (query: "women wellness clinic diet landing")
+   Pattern: Trust & Authority + Conversion  (Hero → Proof → Solution → Case studies → CTA, low-friction form)
+   Style: Claymorphism  (thick borders 3-4px, double shadows, radius 16-24px, soft press 200ms ease-out)
+   Colors: primary #0D9488 / secondary #14B8A6 / accent #EA580C / bg #F0FDFA / fg #134E4A / border #99F6E4
+   Type: Varela Round (headings) + Nunito Sans (body), base 16px, line-height 1.5
+   Checklist: SVG icons (no emoji), cursor-pointer, 150-300ms hover, contrast 4.5:1, visible focus, reduced motion */
+:root{--primary:#0D9488;--on-primary:#000;--secondary:#14B8A6;--accent:#EA580C;--on-accent:#000;--bg:#F0FDFA;--fg:#134E4A;--card:#fff;--muted:#E8F1F4;--muted-fg:#475569;--border:#99F6E4;--ring:#0D9488;
+  --clay:8px 8px 18px rgba(13,148,136,.22),-6px -6px 14px rgba(255,255,255,.9),inset 2px 2px 4px rgba(255,255,255,.7),inset -2px -2px 5px rgba(13,148,136,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Varela Round','Nunito Sans',sans-serif;font-weight:400;line-height:1.2;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:56px 0}
+.clay{background:var(--card);border:3px solid var(--border);border-radius:24px;box-shadow:var(--clay)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 28px;border-radius:20px;border:3px solid #c2410c;background:var(--accent);color:var(--on-accent);font:800 17px 'Nunito Sans',sans-serif;cursor:pointer;text-decoration:none;box-shadow:6px 6px 14px rgba(234,88,12,.3),-4px -4px 10px rgba(255,255,255,.8),inset 2px 2px 4px rgba(255,255,255,.35);transition:transform .2s ease-out,box-shadow .2s ease-out}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:scale(.97)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--muted);border:2px solid var(--border);font-weight:700;font-size:13px;color:var(--fg)}
+.ico{width:22px;height:22px;flex:0 0 22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font-weight:800;font-size:13px;color:var(--primary);margin:0 0 8px}
+.h2{font-size:clamp(28px,5vw,40px);margin-bottom:10px}
+.lead{color:var(--muted-fg);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<!-- Hero (mission / credibility) -->
+<style>
+.hero{padding:28px 0 40px}
+.hero .grid{display:grid;gap:22px}
+.hero .ph{aspect-ratio:5/4;border-radius:28px;border:4px solid #fff;background:#cfeee9 url(__HERO__) center/cover no-repeat;box-shadow:var(--clay);position:relative}
+.hero .ph .chip{position:absolute;top:14px;left:14px;background:#fff7ed;border-color:#fdba74;color:#9a3412}
+.hero h1{font-size:clamp(34px,7vw,56px);margin:6px 0 12px}
+.hero h1 span{color:var(--primary)}
+.hero .lead{font-size:18px;margin-bottom:20px}
+.hero .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(min-width:900px){.hero .grid{grid-template-columns:1.05fr 1fr;align-items:center}.hero .txt{order:-1}}
+</style>
+<section class="hero"><div class="wrap grid">
+  <div class="ph" role="img" aria-label="Hero photo"><span class="chip">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>First 30 only</span></div>
+  <div class="txt">
+    <p class="eyebrow">MENOPAUSE WEIGHT CARE</p>
+    <h1>Same meals,<br>more <span>belly fat?</span></h1>
+    <p class="lead">Your body changed — not your willpower. Start with a free body-type consultation and a 1:1 diagnosis by our head doctor.</p>
+    <a class="btn" href="#apply">Book a free consultation
+      <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="trust">
+      <span class="chip"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Patented herbal formula</span>
+      <span class="chip"><svg class="ico" viewBox="0 0 24 24"><path d="M12 8v4l2 2"/><circle cx="12" cy="12" r="9"/></svg>15 years clinical experience</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- Proof (certs, stats) -->
+<style>
+.proof .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.proof .st{padding:18px 10px;text-align:center}
+.proof .st b{display:block;font:400 clamp(24px,5vw,34px)/1.1 'Varela Round',sans-serif;color:var(--primary)}
+.proof .st span{font-size:13px;font-weight:700;color:var(--muted-fg)}
+.proof .cert{display:flex;gap:14px;align-items:center;margin-top:14px;padding:18px 20px}
+.proof .cert .badge{flex:0 0 52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;box-shadow:inset 2px 2px 4px rgba(255,255,255,.35)}
+.proof .cert b{display:block;font-size:16px} .proof .cert span{font-size:14px;color:var(--muted-fg)}
+</style>
+<section class="sec proof" style="padding-top:8px"><div class="wrap">
+  <p class="eyebrow">PROOF</p>
+  <h2 class="h2">Trusted by women who started here</h2>
+  <div class="stats">
+    <div class="clay st"><b>263</b><span>sign-ups in 7 days</span></div>
+    <div class="clay st"><b>15 yrs</b><span>clinical experience</span></div>
+    <div class="clay st"><b>1:1</b><span>body-type diagnosis</span></div>
+  </div>
+  <div class="clay cert">
+    <div class="badge"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg></div>
+    <div><b>Korean Patent No. 10-2758758 · Registered</b><span>Application No. 10-2023-0065086 · Under review</span></div>
+  </div>
+</div></section>
+
+<!-- Solution overview -->
+<style>
+.sol .cards{display:grid;gap:14px;margin-top:22px}
+.sol .c{padding:22px}
+.sol .c .ic{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--muted);border:2px solid var(--border);color:var(--primary);margin-bottom:12px}
+.sol .c h3{font-size:21px;margin-bottom:6px}
+.sol .c p{margin:0;color:var(--muted-fg)}
+.sol .bars{margin-top:12px}
+.sol .bar{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:8px}
+.sol .bar i{flex:0 0 52px;font-style:normal;color:var(--muted-fg)}
+.sol .bar .t{flex:1;height:12px;border-radius:999px;background:var(--muted);box-shadow:inset 2px 2px 4px rgba(19,78,74,.12);overflow:hidden}
+.sol .bar .t span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--secondary),var(--primary))}
+.sol .bar.b .t span{background:#cbd5e1}
+.sol .pk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.sol .pk .clay{padding:16px;border-radius:20px}
+.sol .pk b{font-family:'Varela Round',sans-serif;font-weight:400;font-size:17px}
+.sol .pk ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted-fg)}
+@media(min-width:900px){.sol .cards{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section class="sec sol"><div class="wrap">
+  <p class="eyebrow">SOLUTION</p>
+  <h2 class="h2">Start with your body type</h2>
+  <p class="lead">A patented herbal prescription, matched 1:1 to your constitution.</p>
+  <div class="cards">
+    <div class="clay c"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z"/></svg></div>
+      <h3>Burn more, even eating the same</h3><p>The prescribed herbs support heat production and energy use.</p></div>
+    <div class="clay c"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 18h16M7 15V9M12 15V6M17 15v-3"/></svg></div>
+      <h3>Store less fat</h3><p>Helps calm blood-sugar and insulin swings that lead to fat storage.</p>
+      <div class="bars"><div class="bar b"><i>Before</i><div class="t"><span style="width:82%"></span></div></div><div class="bar"><i>After</i><div class="t"><span style="width:30%"></span></div></div></div></div>
+    <div class="clay c"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12V8H4v4M4 12h16v8H4zM12 8v12M12 8S9 3 7 5s5 3 5 3zM12 8s3-5 5-3-5 3-5 3z"/></svg></div>
+      <h3>Expansion bonus</h3><p>With a 3-month+ package:</p>
+      <div class="pk"><div class="clay"><b>Pill package</b><ul><li>Fat-dissolving acupuncture</li><li>Body lifting (Exowave)</li></ul></div>
+      <div class="clay"><b>Herbal package</b><ul><li>Fat-dissolving acupuncture</li><li>Dual toning</li><li>Free Furacell</li></ul></div></div></div>
+  </div>
+</div></section>
+
+<!-- Case studies -->
+<style>
+.cases .rv{display:grid;gap:14px;margin-top:22px}
+.cases .r{padding:20px}
+.cases .stars{display:flex;gap:2px;color:#f59e0b}
+.cases .stars svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.cases .r h3{font-size:19px;margin:8px 0 6px}
+.cases .r p{margin:0 0 12px;color:var(--muted-fg);font-size:15px}
+.cases .r .who{font-weight:800;font-size:13px}
+.cases .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.cases .ba div{aspect-ratio:3/4;border-radius:22px;border:3px solid var(--border);background:#fff center/cover no-repeat;box-shadow:var(--clay);position:relative}
+.cases .ba span{position:absolute;bottom:10px;left:10px}
+@media(min-width:900px){.cases .rv{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section class="sec cases" style="background:#e3f7f3"><div class="wrap">
+  <p class="eyebrow">CASE STUDIES</p>
+  <h2 class="h2">Real stories, real change</h2>
+  <div class="rv">
+    <div class="clay r"><div class="stars">__STARS__</div><h3>Never too late in my 60s</h3><p>They recommended a gentle course for my age. I feel lighter and brighter.</p><span class="who">Ms. Han · 61</span></div>
+    <div class="clay r"><div class="stars">__STARS__</div><h3>8 kg after my second baby</h3><p>Three steps — empty, burn, refill — and 8 kg in two months, without starving.</p><span class="who">Ms. Kim · 34</span></div>
+    <div class="clay r"><div class="stars">__STARS__</div><h3>Menopause belly, finally moving</h3><p>Exercise never worked after menopause. With the herbs it really started to go.</p><span class="who">Ms. Lee · 52</span></div>
+  </div>
+  <div class="ba"><div style="background-image:url('__BA1B__')"><span class="chip">Before</span></div><div style="background-image:url('__BA1A__')"><span class="chip" style="background:#ccfbf1">After 4 weeks</span></div></div>
+</div></section>
+
+<!-- Authority -->
+<style>
+.dr .box{display:grid;gap:18px;padding:22px;align-items:center}
+.dr .pic{aspect-ratio:1;max-width:220px;border-radius:28px;border:4px solid #fff;background:#d5efea url('__DOCTOR__') center bottom/cover no-repeat;box-shadow:var(--clay)}
+.dr h3{font-size:24px;margin-bottom:8px}
+.dr p{margin:0;color:var(--muted-fg)}
+@media(min-width:700px){.dr .box{grid-template-columns:220px 1fr}}
+</style>
+<section class="sec dr"><div class="wrap">
+  <div class="clay box">
+    <div class="pic" role="img" aria-label="Head doctor"></div>
+    <div><p class="eyebrow">YOUR DOCTOR</p><h3>"15 years of practice — I'll take responsibility for your menopause diet."</h3><p>Head doctor · 1:1 pulse diagnosis for every patient</p></div>
+  </div>
+</div></section>
+
+<!-- Clear CTA path: low-friction form -->
+<style>
+.cta .box{padding:26px 22px;text-align:center}
+.cta .h2{margin-top:6px}
+.cta form{display:grid;gap:12px;margin:20px auto 0;max-width:460px;text-align:left}
+.cta label{font-weight:800;font-size:14px}
+.cta input{width:100%;margin-top:6px;min-height:50px;padding:12px 16px;border-radius:16px;border:3px solid var(--border);background:var(--bg);font:16px 'Nunito Sans',sans-serif;color:var(--fg);box-shadow:inset 3px 3px 6px rgba(19,78,74,.10)}
+.cta .btn{width:100%;margin-top:6px}
+.cta .fine{font-size:13px;color:var(--muted-fg);text-align:center;margin:4px 0 0}
+</style>
+<section class="sec cta" id="apply" style="padding-bottom:72px"><div class="wrap">
+  <div class="clay box">
+    <span class="chip" style="background:#fff7ed;border-color:#fdba74;color:#9a3412">First 30 only · 100% free</span>
+    <h2 class="h2">Check your body type first</h2>
+    <p class="lead">Free consultation + 1:1 pulse diagnosis by the head doctor.</p>
+    <form onsubmit="event.preventDefault()">
+      <label>Name<input type="text" placeholder="Your name" autocomplete="name"></label>
+      <label>Phone<input type="tel" placeholder="010-1234-5678" inputmode="numeric"></label>
+      <button class="btn" type="submit">Book my free consultation</button>
+      <p class="fine">Takes 1 minute · We'll call you to schedule</p>
+    </form>
+  </div>
+</div></section>
+</body></html>
