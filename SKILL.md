@@ -14,14 +14,16 @@ description: |
 라이브로 검증된 `evtnow /menopause-apply` 페이지를 그대로 템플릿으로 삼아,
 **같은 구조·같은 디자인**으로 새 병원·새 오퍼의 갱년기 랜딩을 만든다.
 AI는 히어로 같은 **사진 슬롯만** 채우고, 카피·레이아웃·폼은 코드로 관리한다.
+그대로 찍으면 기존과 같은 디자인이 나오므로, 새 페이지에는 **디자인 개선 레이어를 기본으로 켠다** (`design.polish`).
 
 ```
 [1] 정보 수집 (대화)          agents/01-intake.md
 [2] 카피 작성 (오하시 B·C형)   agents/02-copy.md        → spec.json 의 sections.* 채움
 [3] 심의 위험 표시 (표시만)    agents/03-compliance.md  → scripts/flag_check.py
-[4] 사진 슬롯 (히어로 먼저)    agents/04-visual.md      → Higgsfield, 크레딧은 매번 확인 후
-[5] 렌더 + 미리보기 검수       scripts/render.py        → dist/<slug>/
-[6] 웹플로우 구성 (스테이지까지) agents/05-webflow.md    → 기준 페이지 복제 후 교체, 퍼블리시는 HS가
+[4] 사진 슬롯 (히어로 먼저)    agents/04-visual.md      → HS 제공 이미지 우선, 생성은 요청 시·크레딧 확인 후
+[5] 디자인 개선 (기본 ON)      agents/06-design-polish.md → AI 템플릿 느낌 제거, 사진·행간·자간 유지
+[6] 렌더 + 미리보기 검수       scripts/render.py        → dist/<slug>/
+[7] 웹플로우 구성 (스테이지까지) agents/05-webflow.md    → 기준 페이지 복제 후 교체, 퍼블리시는 HS가
 ```
 
 ## 시작 전에 (다른 대화창에서 처음 쓸 때)
@@ -48,6 +50,7 @@ AI는 히어로 같은 **사진 슬롯만** 채우고, 카피·레이아웃·폼
 | `templates/menopause/mobile/body.html` | 본문 섹션 9개 (히어로·혜택·기전 그래프·인슐린·특허·후기·B/A·원장 클로징) |
 | `templates/menopause/mobile/style.html` | 공통 스타일 (색·폰트·애니메이션 — 라이브와 동일) |
 | `templates/menopause/mobile/hero.html` | 히어로 사진 + 블랙 그라데이션 + 손글씨 키워드 |
+| `templates/menopause/mobile/polish.html` | 디자인 개선 레이어 (덮어쓰기 CSS, 켜고 끄기 가능) |
 | `templates/menopause/form-scripts/` | 신청 도크·약관 모달·UTM·리다이렉트 스크립트 (라이브 원본) |
 | `templates/menopause/form.md` | 웹플로우 기본 폼 구조와 바꿀 수 있는 값 |
 | `templates/menopause/pc/` | PC 버전 (작업 예정 — README 참고) |

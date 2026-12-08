@@ -49,6 +49,10 @@
     "hero_marker": "#8a1c3c",
     "mobile_max_width": "414px"
   },
+  "design": {
+    "_comment": "polish=true 면 templates/menopause/mobile/polish.html 디자인 개선 레이어를 본문 임베드 끝에 붙임 (라이브 원본 디자인=false)",
+    "polish": true
+  },
   "images": {
     "_comment": "source: real(병원 제공 실사만) / ai(생성 허용) / either. url이 assets/ 로컬 경로면 렌더 시 data URI로 넣고, http면 그대로 사용",
     "hero": {

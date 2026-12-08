@@ -1,0 +1,59 @@
+{## 디자인 개선 레이어 (spec.design.polish = true 일 때 본문 임베드 끝에 붙음)
+   원칙: 사진·카피·폼은 그대로, 행간·자간은 넓히지 않음, 블랙+핫핑크·손글씨 톤 유지.
+   목표: '둥근 카드 + 핑크 글로우' 의 AI 템플릿 느낌을 걷어내고 통이미지 상세페이지 느낌으로.
+   되돌리기: spec.design.polish 를 false 로 두고 다시 렌더 ##}
+<style id='lp-polish'>
+/* 1) 섹션 리듬: 상세페이지처럼 가운데 정렬 헤드라인 + POINT 라벨, 섹션 간 여백 확대 */
+html body .jt-body{counter-reset:lppt;}
+html body .jt-body .jt-sec{padding:58px 22px;}
+html body .jt-body .jt-h,html body .jt-body .jt-p,html body .jt-body .jt-sub{text-align:center;}
+html body .jt-body .jt-h{font-size:27px;}
+html body .jt-body .jt-h::before{counter-increment:lppt;content:"POINT " counter(lppt);display:block;margin:0 auto 12px;font-size:13px;font-weight:800;letter-spacing:.4px;color:var(--pk-dp);}
+html body .jt-body .jt-gap{height:28px;}
+
+/* 2) 혜택: 둥근 하단 + 글로우 → 꽉 찬 블랙 밴드, 쿠폰은 절취선 있는 티켓으로 */
+html body .jt-body .jt-sec--benefit{border-radius:0;box-shadow:none;padding:60px 22px 58px;}
+html body .jt-body .jt-coupon{border-radius:6px;box-shadow:none;padding:30px 18px 24px;
+  -webkit-mask:radial-gradient(circle 11px at 0 77%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 77%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 77%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 77%,#0000 98%,#000) right/51% 100% no-repeat;}
+html body .jt-body .jt-cp-free{position:static;width:auto;height:auto;margin:0 auto 12px;display:inline-flex;flex-direction:row;gap:5px;align-items:center;padding:5px 12px;border-radius:2px;
+  background:#241b29;background-image:none;box-shadow:none;animation:none;font-size:13px;line-height:1.2;color:#ffe08a;}
+html body .jt-body .jt-cp-b{font-size:25px;}
+html body .jt-body .jt-cp-bar{border-radius:3px;background:#e8356f;background-image:none;box-shadow:none;font-size:22px;padding:15px 10px;}
+html body .jt-body .jt-cp-add{margin-top:22px;padding-top:16px;border-top:1.5px dashed #e3d3da;}
+html body .jt-body .jt-bn-ttl{margin:50px 0 18px;}
+html body .jt-body .jt-pkg{gap:0;border-top:2px solid #e8356f;}
+html body .jt-body .jt-pk{border:0;border-radius:0;background:transparent;padding:18px 12px 6px;}
+html body .jt-body .jt-pk+.jt-pk{border-left:1px solid rgba(255,255,255,.16);}
+html body .jt-body .jt-pk-head{justify-content:center;border-bottom:0;padding-bottom:4px;}
+html body .jt-body .jt-pk ul{align-items:flex-start;padding-left:4px;}
+html body .jt-body .jt-pkg-note{text-align:center;margin-top:18px;}
+
+/* 3) 정보 카드: 18px 둥근 모서리 + 핑크 그림자 → 6px, 그림자 제거, 선으로 구분 */
+html body .jt-body .jt-graph,html body .jt-body .jt-tbl{border-radius:6px;box-shadow:none;border-color:#f1d6e0;}
+html body .jt-body .jt-graph-top{align-items:center;text-align:center;}
+html body .jt-body .jt-donut{border-radius:6px;}
+html body .jt-body .jt-donut--a{box-shadow:none;border-width:1.5px;}
+html body .jt-body .jt-cert{border-radius:6px;}
+html body .jt-body .jt-cert::after{border-radius:3px;}
+html body .jt-body .jt-cert-row{border-radius:3px;}
+
+/* 4) 후기: 둥근 블랙 섬 + 말풍선 → 꽉 찬 블랙 밴드, 인용부호가 있는 후기 카드 */
+html body .jt-body .jt-sec--black{margin:0;border-radius:0;box-shadow:none;padding:60px 20px 56px;}
+html body .jt-body .jt-bubble{max-width:none;margin:0 0 12px;border-radius:4px;box-shadow:none;padding:22px 18px 16px;}
+html body .jt-body .jt-bubble::after{display:none;}
+html body .jt-body .jt-bubble::before{content:"\201C";position:absolute;top:6px;right:16px;font:800 46px/1 Georgia,serif;color:#ffd4e2;}
+html body .jt-body .jt-bubble--r .jt-stars,html body .jt-body .jt-bubble--r .jt-rv-h,html body .jt-body .jt-bubble--r p{text-align:left;}
+html body .jt-body .jt-bubble--r .jt-rv-by{flex-direction:row;}
+html body .jt-body .jt-rv-by i{border-radius:2px;}
+
+/* 5) B/A: 둥근 박스 + 알약 라벨 → 직각 사진, 하단 라벨 바 */
+html body .jt-body .jt-sec--ba{padding:60px 22px 36px;}
+html body .jt-body .jt-ba-box{border-radius:0;border:0;box-shadow:none;}
+html body .jt-body .jt-ba-box span{left:0;right:0;top:auto;bottom:0;border-radius:0;padding:6px 0;text-align:center;background:rgba(36,27,41,.82);color:#fff;}
+html body .jt-body .jt-ba-box--a span{background:#e8356f;}
+
+/* 6) 클로징: 장식용 짧은 바 제거 */
+html body .jt-body .jt-close-rule{display:none;}
+html body .jt-body .jt-sign{margin-top:18px;}
+</style>
