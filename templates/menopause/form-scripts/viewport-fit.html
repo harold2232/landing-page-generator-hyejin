@@ -1,0 +1,34 @@
+<script>
+(function JJANG_VIEWPORT_FIT(){
+  function init(){
+    var dock=document.getElementById('jjang-dock');
+    if(!dock){return;}
+    var vv=window.visualViewport;
+    if(!vv){return;}
+    var last=null;
+    function place(){
+      if(vv.scale&&vv.scale>1.01){
+        if(last!==0){dock.style.transform='';last=0;}
+        return;
+      }
+      var layoutBottom=document.documentElement.clientHeight;
+      var visualBottom=vv.offsetTop+vv.height;
+      var gap=Math.round(visualBottom-layoutBottom);
+      if(gap<0){gap=0;}
+      if(gap>240){gap=240;}
+      if(gap===last){return;}
+      last=gap;
+      dock.style.transform=gap?('translateY('+gap+'px)'):'';
+    }
+    dock.style.willChange='transform';
+    vv.addEventListener('resize',place);
+    vv.addEventListener('scroll',place);
+    window.addEventListener('scroll',place,{passive:true});
+    window.addEventListener('orientationchange',function(){setTimeout(place,300);});
+    place();
+    setTimeout(place,300);
+    setTimeout(place,1200);
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>

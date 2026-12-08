@@ -1,0 +1,53 @@
+<script>
+(function JJANG_UTM(){
+  var KEYS=['source','medium','campaign','term','content'];
+  var EXTRA=['fbclid','gclid'];
+  var STORE='jjang_utm';
+  function clean(v){
+    if(!v) return '';
+    v=String(v);
+    try{ v=decodeURIComponent(v); }catch(e){}
+    v=v.replace(/｛/g,'{').replace(/｝/g,'}');
+    if(v.indexOf('{')>-1||v.indexOf('}')>-1) return '';
+    if(/^\s*$/.test(v)) return '';
+    return v;
+  }
+  var saved={};
+  try{ saved=JSON.parse(sessionStorage.getItem(STORE)||'{}')||{}; }catch(e){ saved={}; }
+  var q=null;
+  try{ q=new URLSearchParams(window.location.search); }catch(e){ q=null; }
+  var changed=false;
+  if(q){
+    KEYS.forEach(function(k){ var v=clean(q.get('utm_'+k)); if(v){ saved['utm_'+k]=v; changed=true; } });
+    EXTRA.forEach(function(k){ var v=clean(q.get(k)); if(v){ saved[k]=v; changed=true; } });
+  }
+  KEYS.forEach(function(k){ if(saved['utm_'+k]&&!clean(saved['utm_'+k])){ delete saved['utm_'+k]; changed=true; } });
+  if(changed){ try{ sessionStorage.setItem(STORE,JSON.stringify(saved)); }catch(e){} }
+  function fill(){
+    KEYS.forEach(function(k){ var el=document.getElementById('jjang-utm-'+k); if(el){ el.value=clean(saved['utm_'+k]); } });
+    var src=document.getElementById('jjang-utm-source');
+    if(src&&!src.value){
+      if(saved.fbclid){ src.value='meta'; }
+      else if(saved.gclid){ src.value='google'; }
+      else {
+        var ua=navigator.userAgent||'';
+        if(/Instagram/i.test(ua)){ src.value='instagram-inapp'; }
+        else if(/FBAN|FBAV|FB_IAB/i.test(ua)){ src.value='facebook-inapp'; }
+        else if(document.referrer){ try{ src.value=new URL(document.referrer).hostname; }catch(e){} }
+        else { src.value='direct'; }
+      }
+    }
+  }
+  function bind(){
+    fill();
+    var dock=document.getElementById('jjang-dock');
+    var f=dock?dock.querySelector('form'):document.querySelector('form');
+    if(f&&f.getAttribute('data-jjutm')!=='1'){
+      f.setAttribute('data-jjutm','1');
+      f.addEventListener('submit',fill,true);
+    }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',bind); } else { bind(); }
+  window.addEventListener('load',bind);
+})();
+</script>

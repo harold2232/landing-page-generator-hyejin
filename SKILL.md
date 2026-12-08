@@ -1,120 +1,61 @@
 ---
 name: landing-page-generator
 description: |
-  한국어 상세페이지(랜딩페이지) 자동 생성 스킬. 제품/서비스 정보를 입력받아
-  13개 섹션의 고전환 상세페이지를 생성합니다. Gemini API로 섹션별 이미지를
-  생성하고 최종 PNG/PDF로 출력합니다.
-
-  Use when: 상세페이지, 랜딩페이지, 제품 소개 페이지, 판매 페이지 생성 요청 시
-model: sonnet
-tools:
-  - Read
-  - Write
-  - Edit
-  - Bash
-  - Glob
-  - Grep
-  - Task
-  - AskUserQuestion
+  병의원 DB 랜딩페이지(웹플로우) 자동 제작 스킬 — 이 브랜치(menopause_landing)는 갱년기 패키지 전용.
+  검증된 라이브 페이지 구조(코드 섹션 + 사진 슬롯 + 하단 신청 도크)를 템플릿으로 두고,
+  대화로 병원 정보를 받아 카피(오하시 B·C형)를 채우고, 심의 위험 문구를 표시하고,
+  필요한 사진만 Higgsfield(GPT Image 2)로 만들어 웹플로우 새 페이지로 구성한다.
+  Use when: 랜딩페이지, 상세페이지, DB 랜딩, 이벤트 페이지, 갱년기 패키지 페이지 제작·수정 요청 시
 ---
 
-# 상세페이지 생성기 (Landing Page Generator)
+# 랜딩페이지 생성기 — 갱년기 패키지 (menopause_landing)
 
-## 개요
-제품/서비스 정보를 기반으로 고전환 상세페이지를 자동 생성하는 스킬입니다.
-
-## 실행 흐름
+## 이 스킬이 하는 일
+라이브로 검증된 `evtnow /menopause-apply` 페이지를 그대로 템플릿으로 삼아,
+**같은 구조·같은 디자인**으로 새 병원·새 오퍼의 갱년기 랜딩을 만든다.
+AI는 히어로 같은 **사진 슬롯만** 채우고, 카피·레이아웃·폼은 코드로 관리한다.
 
 ```
-[입력] 제품/서비스 정보
-         ↓
-[Step 1] 입력 수집 - agents/01-intake.md
-         ↓
-[Step 2] 타겟 리서치 - agents/02-research.md
-         ↓
-[Step 3] 13섹션 카피 - agents/03-copy.md
-         ↓
-[Step 4] 디자인 방향 - agents/04-design-direction.md
-         ↓
-[Step 5] Gemini 프롬프트 생성 - agents/05-prompt-generator.md
-         ↓
-[Step 6] Gemini API로 13개 이미지 생성
-         ↓
-[Step 7] 이미지 스티칭 → 최종 PNG/PDF
+[1] 정보 수집 (대화)          agents/01-intake.md
+[2] 카피 작성 (오하시 B·C형)   agents/02-copy.md        → spec.json 의 sections.* 채움
+[3] 심의 위험 표시 (표시만)    agents/03-compliance.md  → scripts/flag_check.py
+[4] 사진 슬롯 (히어로 먼저)    agents/04-visual.md      → Higgsfield, 크레딧은 매번 확인 후
+[5] 렌더 + 미리보기 검수       scripts/render.py        → dist/<slug>/
+[6] 웹플로우 구성 (스테이지까지) agents/05-webflow.md    → 기준 페이지 복제 후 교체, 퍼블리시는 HS가
 ```
 
-## 필수 입력 정보
+## 시작 전에 (다른 대화창에서 처음 쓸 때)
+1. 레포가 작업공간에 없으면 받는다:
+   `git clone --depth 1 -b menopause_landing https://github.com/harold2232/landing-page-generator-hyejin`
+   (수정 사항을 올려야 하면 레포를 push 권한으로 연결한 뒤 같은 브랜치에 커밋)
+2. `pip install jinja2 Pillow` (없을 때만)
+3. 웹플로우·Higgsfield 연결 도구가 이 대화에 있는지 확인한다. 없으면 HS에게 연결을 요청한다.
 
-| 필드 | 설명 | 예시 |
-|------|------|------|
-| product_name | 제품/서비스명 | "AI 마케팅 자동화 툴" |
-| one_liner | 한 줄 정의 | "광고비 50% 절감하는 AI 마케팅" |
-| target_audience | 핵심 타겟 | "월 광고비 100만원 이상 쓰는 스마트스토어 셀러" |
-| main_problem | 해결하는 핵심 문제 | "광고 최적화에 하루 2시간 소비" |
-| key_benefit | 핵심 혜택 | "AI가 24시간 자동 최적화, 광고비 50% 절감" |
-| price | 가격 | "월 99,000원 (정가 199,000원)" |
-| urgency | 한정 요소 | "선착순 100명 50% 할인" |
+## 반드시 지킬 규칙
+- **HS의 디자인 값은 되돌리지 않는다.** 줄간격·자간은 일부러 좁게 쓴 값이다. 템플릿 CSS의 행간/자간을 넓히지 말 것.
+- **시킨 것만 옮기지 않는다.** 상세페이지답게, AI 티 나지 않게 디자이너 관점에서 판단해 개선안을 함께 낸다(단, 적용 전 설명).
+- **Higgsfield 크레딧은 견적을 보여주고 확인받은 뒤에만 쓴다.** 히어로 1장 먼저 → 확인 → 나머지.
+- **B/A·원장·후기 사진은 병원 제공 실사만.** AI로 만들지 않는다(허위·과장 광고가 된다).
+- **심의 위험은 표시만 한다.** 문구를 임의로 고치지 않고, 표와 함께 대안을 제안만 한다.
+- **웹플로우는 퍼블리시하지 않는다.** 페이지 구성·저장까지만, 퍼블리시는 HS가 승인 후 직접.
+- 영어 문구를 만들면 한글 번역을 같이 준다.
+- 파일을 크게 만들거나 구조를 바꾸기 전에는 주요 방향을 먼저 확인한다.
 
-## 선택 입력 정보
+## 파일 지도
+| 경로 | 내용 |
+|---|---|
+| `templates/menopause/spec.json` | 기본값 = 현재 라이브 페이지. 새 페이지는 이걸 복사해 `specs/<slug>.json` 으로 작성 |
+| `templates/menopause/mobile/body.html` | 본문 섹션 9개 (히어로·혜택·기전 그래프·인슐린·특허·후기·B/A·원장 클로징) |
+| `templates/menopause/mobile/style.html` | 공통 스타일 (색·폰트·애니메이션 — 라이브와 동일) |
+| `templates/menopause/mobile/hero.html` | 히어로 사진 + 블랙 그라데이션 + 손글씨 키워드 |
+| `templates/menopause/form-scripts/` | 신청 도크·약관 모달·UTM·리다이렉트 스크립트 (라이브 원본) |
+| `templates/menopause/form.md` | 웹플로우 기본 폼 구조와 바꿀 수 있는 값 |
+| `templates/menopause/pc/` | PC 버전 (작업 예정 — README 참고) |
+| `references/` | 오하시 카피 규칙, 심의 위험 기준, 웹플로우 기준 페이지 정보 |
+| `scripts/render.py` | spec → 임베드 코드 + preview.html |
+| `scripts/flag_check.py` | spec 카피의 심의 위험 문구 표시 |
 
-- testimonials: 고객 후기
-- creator_bio: 제작자 소개
-- bonus_items: 보너스 구성
-- guarantee: 환불/보장 정책
-- faq: FAQ 항목
-- brand_color: 브랜드 컬러 (미입력시 자동 제안)
-
-## 13개 섹션 구조
-
-상세 가이드: [references/13-section-guide.md](references/13-section-guide.md)
-
-| # | 섹션명 | 높이 | 핵심 요소 |
-|---|--------|------|-----------|
-| 01 | Hero | 800px | 헤드라인, CTA, 긴급성 배지 |
-| 02 | Pain | 600px | 페인포인트 3-4개 |
-| 03 | Problem | 500px | 진짜 원인, 구조적 문제 |
-| 04 | Story | 700px | Before→After 변화 |
-| 05 | Solution | 400px | 제품 한 줄 정의 |
-| 06 | How It Works | 600px | 단계별 프로세스 |
-| 07 | Social Proof | 800px | 후기, 수치 |
-| 08 | Authority | 500px | 제작자 소개 |
-| 09 | Benefits | 700px | 혜택, 보너스 |
-| 10 | Risk Removal | 500px | 환불 정책, FAQ |
-| 11 | Comparison | 400px | Before/After 대비 |
-| 12 | Target Filter | 400px | 추천/비추천 대상 |
-| 13 | Final CTA | 600px | 최종 CTA |
-
-## 사용 방법
-
-### 1. 정보 수집 대화
-```
-사용자: 상세페이지 만들어줘
-→ 필수 정보 질문 시작
-```
-
-### 2. 전체 프로세스 자동 실행
-정보 수집 후 자동으로:
-1. 타겟 리서치
-2. 카피라이팅
-3. 디자인 방향 설정
-4. Gemini 이미지 생성
-5. 최종 조립
-
-### 3. 출력
-- `output/sections/` - 섹션별 PNG (13장)
-- `output/final_page.png` - 최종 상세페이지
-- `output/final_page.pdf` - PDF 버전
-
-## 기술 스펙
-
-- **이미지 너비**: 1200px (고정)
-- **총 높이**: ~7,000px (가변)
-- **API**: Gemini 3.0 Pro (이미지 생성)
-- **스크립트**: Python (Pillow)
-
-## 참조 문서
-
-- [13섹션 가이드](references/13-section-guide.md)
-- [카피 패턴](references/copy-patterns.md)
-- [Gemini 프롬프트 패턴](references/gemini-prompt-patterns.md)
-- [디자인 스펙](references/design-specs.md)
+## 산출물
+- `specs/<slug>.json` — 이번 페이지의 모든 값 (다음 수정 때 이것만 고치면 됨)
+- `dist/<slug>/` — 웹플로우에 넣을 임베드 코드, 미리보기, 리포트 (git 에는 올리지 않음)
+- 웹플로우 새 페이지 + 땡큐 페이지 (미퍼블리시 상태)

@@ -1,0 +1,14 @@
+{## 히어로 스타일 (웹플로우 HtmlEmbed, body 맨 끝). 히어로 사진 + 하단 블랙 그라데이션 + 손글씨 키워드 ##}
+<style>
+/* 갱년기패키지 히어로: 사진+하단 블랙 그라데이션, 카피는 아래 중앙 */
+.jt-body .jt-hero{display:block!important;aspect-ratio:auto!important;max-height:none!important;background:#0a0a0c!important;}
+.jt-body #jt-hero{background-image:none!important;}
+.jt-body .jt-hero::after{display:none!important;}
+.jt-body .jt-hero::before{content:"";display:block;width:100%;aspect-ratio:{{ img.hero_aspect }};background:linear-gradient(180deg,rgba(10,10,12,0) 38%,rgba(10,10,12,.25) 55%,rgba(10,10,12,.6) 72%,rgba(10,10,12,.88) 88%,#0a0a0c 100%),url({{ img.hero }}) {{ img.hero_position }}/cover no-repeat;}
+.jt-body .jt-hero-txt{margin-top:-6px;padding:0 22px 34px;text-align:center;}
+.jt-body .jt-hero-txt:not(.hx-ok){visibility:hidden;}
+.hx1{margin:0;font-size:19px;font-weight:700;color:rgba(255,255,255,.92);letter-spacing:-.8px;}
+.hxk{margin:6px 0 4px;font-family:'Nanum Pen Script',cursive;font-size:84px;line-height:1.05;color:#fff;letter-spacing:-1px;}
+.hxk span{padding:0 10px;background:linear-gradient(180deg,transparent 62%,#8a1c3c 62%,#8a1c3c 92%,transparent 92%);}
+.hx3{margin:0;font-size:19px;font-weight:700;color:#fff;letter-spacing:-.8px;}
+</style>

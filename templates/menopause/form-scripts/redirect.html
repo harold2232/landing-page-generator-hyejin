@@ -1,0 +1,39 @@
+<script>
+(function JJANG_REDIRECT(){
+  var TARGET='{{ page.complete_path }}';
+  var gone=false;
+  function go(){
+    if(gone){return;}
+    gone=true;
+    window.location.href=TARGET;
+  }
+  function visible(el){
+    if(!el){return false;}
+    var s=window.getComputedStyle(el);
+    return s.display!=='none'&&s.visibility!=='hidden';
+  }
+  function init(){
+    var wrap=document.getElementById('jjang-dock');
+    if(!wrap){return;}
+    var form=wrap.querySelector('form');
+    if(form){
+      form.setAttribute('data-redirect',TARGET);
+      form.setAttribute('redirect',TARGET);
+      if(window.jQuery){try{window.jQuery(form).attr('data-redirect',TARGET);}catch(e){}}
+    }
+    var done=wrap.querySelector('.w-form-done');
+    if(!done){return;}
+    if(visible(done)){go();return;}
+    var mo=new MutationObserver(function(){ if(visible(done)){mo.disconnect();go();} });
+    mo.observe(done,{attributes:true,attributeFilter:['style','class']});
+    var tries=0;
+    var iv=setInterval(function(){
+      tries++;
+      if(visible(done)){clearInterval(iv);go();}
+      else if(tries>600){clearInterval(iv);}
+    },200);
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+  window.addEventListener('load',init);
+})();
+</script>

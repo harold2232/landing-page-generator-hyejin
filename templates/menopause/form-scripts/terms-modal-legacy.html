@@ -1,0 +1,79 @@
+<script>
+(function(){
+  function init(){
+    var m = document.getElementById('privacy-modal');
+    var o = document.getElementById('seoul21-terms');
+    if(!m || !o) return;
+    if(m.getAttribute('data-pm-bound') === '1') return;
+    m.setAttribute('data-pm-bound','1');
+    var box = m.querySelector('.modal-container');
+    var prev = '';
+    function show(e){
+      if(e){ e.preventDefault(); e.stopPropagation(); }
+      prev = document.body.style.overflow;
+      m.style.setProperty('display','flex','important');
+      m.style.setProperty('opacity','1','important');
+      if(box) box.style.setProperty('transform','translate3d(0, 0px, 0)','important');
+      document.body.style.overflow = 'hidden';
+    }
+    function hide(e){
+      if(e){ e.preventDefault(); e.stopPropagation(); }
+      m.style.setProperty('display','none','important');
+      m.style.setProperty('opacity','0','important');
+      document.body.style.overflow = prev;
+    }
+    o.addEventListener('click', show);
+    var n = m.querySelectorAll('[wb-data]');
+    for(var j=0;j<n.length;j++){
+      if(n[j].getAttribute('wb-data') === 'close'){ n[j].addEventListener('click', hide); }
+    }
+    document.addEventListener('keydown', function(ev){
+      if(ev.key === 'Escape' || ev.keyCode === 27){ hide(); }
+    });
+    console.log('[SEOUL21] privacy modal ready');
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); }
+  else { init(); }
+})();
+</script>
+<script>
+/* 중복 신청 차단 (브라우저 기준) — 이 블록만 삭제하면 이전 동작으로 복귀 */
+(function(){
+  var KEY='jjang_submitted_phones_v1';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+  function init(){
+    var one=document.getElementById('jjang-tel-one');
+    var f=one&&one.closest?one.closest('form'):null;
+    if(!f||f.getAttribute('data-dup-bound')==='1'){return;}
+    f.setAttribute('data-dup-bound','1');
+    function digits(){
+      var d='';
+      var hid=document.getElementById('jjang-phone');
+      if(one&&one.value){d=one.value.replace(/[^0-9]/g,'');}
+      if(d.length<10&&hid&&hid.value){d=hid.value.replace(/[^0-9]/g,'');}
+      if(d.length<10){
+        var a=document.getElementById('jjang-tel1'),b=document.getElementById('jjang-tel2'),c=document.getElementById('jjang-tel3');
+        d=((a&&a.value)||'')+((b&&b.value)||'')+((c&&c.value)||'');
+        d=d.replace(/[^0-9]/g,'');
+      }
+      return d;
+    }
+    var busy=false;
+    f.addEventListener('submit',function(e){
+      var d=digits();
+      if(d.length<10){return;}
+      var list=load();
+      if(busy||list.indexOf(d)!==-1){
+        e.preventDefault();e.stopImmediatePropagation();
+        if(!busy){alert('이미 신청이 완료된 연락처입니다. 중복 신청은 불가합니다.');}
+        return;
+      }
+      busy=true;
+      list.push(d);save(list);
+      setTimeout(function(){busy=false;},4000);
+    },true);
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>

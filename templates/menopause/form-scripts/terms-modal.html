@@ -1,0 +1,31 @@
+<script>
+(function JJANG_TERMS(){
+  function init(){
+    var modal=document.getElementById('privacy-modal');
+    var opener=document.getElementById('jjang-terms')||document.getElementById('seoul21-terms');
+    if(!modal||!opener){return;}
+    if(modal.getAttribute('data-terms-bound')==='1'){return;}
+    modal.setAttribute('data-terms-bound','1');
+    var box=modal.querySelector('.modal-container');
+    var prev='';
+    function openModal(e){
+      if(e){e.preventDefault();e.stopPropagation();}
+      prev=document.body.style.overflow;
+      modal.style.setProperty('display','flex','important');
+      modal.style.setProperty('opacity','1','important');
+      if(box){box.style.setProperty('transform','translate3d(0,0,0)','important');}
+      document.body.style.overflow='hidden';
+    }
+    function closeModal(e){
+      if(e){e.preventDefault();e.stopPropagation();}
+      modal.style.setProperty('display','none','important');
+      document.body.style.overflow=prev;
+    }
+    opener.addEventListener('click',openModal);
+    var nodes=modal.querySelectorAll('[wb-data="close"]');
+    for(var i=0;i<nodes.length;i++){nodes[i].addEventListener('click',closeModal);}
+    document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){closeModal();}});
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>

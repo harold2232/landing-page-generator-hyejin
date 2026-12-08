@@ -1,0 +1,81 @@
+<script>
+(function JJANG_FORM(){
+  function init(){
+    var $=function(id){return document.getElementById(id);};
+    var t1=$('jjang-tel1'),t2=$('jjang-tel2'),t3=$('jjang-tel3'),one=$('jjang-tel-one'),
+        phone=$('jjang-phone'),nm=$('jjang-name'),interest=$('jjang-interest'),
+        chip=$('jjang-chip'),sub=$('jjang-sub'),toggle=$('jjang-toggle'),
+        all=$('jjang-agree-all'),priv=$('jjang-privacy'),btn=$('jjang-submit');
+    if(!phone){return;}
+    function digits(v){return (v||'').replace(/[^0-9]/g,'');}
+    function oneVisible(){return one && getComputedStyle(one).display!=='none';}
+    function value(){
+      if(oneVisible()){return one.value;}
+      if(t2&&t3&&t2.value&&t3.value){return t1.value+'-'+t2.value+'-'+t3.value;}
+      return '';
+    }
+    function sync(){phone.value=value();}
+    [t2,t3].forEach(function(el){
+      if(!el){return;}
+      el.addEventListener('input',function(){
+        this.value=digits(this.value);
+        if(this===t2&&this.value.length===4&&t3){t3.focus();}
+        sync();
+      });
+    });
+    if(t1){t1.addEventListener('change',sync);}
+    if(one){one.addEventListener('input',function(){
+      var n=digits(this.value).slice(0,11),f=n;
+      if(n.length>3&&n.length<=7){f=n.slice(0,3)+'-'+n.slice(3);}
+      else if(n.length>7){f=n.slice(0,3)+'-'+n.slice(3,7)+'-'+n.slice(7);}
+      this.value=f;sync();
+    });}
+    if(interest&&chip){
+      var setChip=function(){
+        if(interest.value){chip.textContent='✓ '+interest.value;chip.style.display='inline-flex';}
+        else{chip.style.display='none';}
+      };
+      interest.addEventListener('change',setChip);setChip();
+    }
+    var open=false;
+    if(toggle&&sub){
+      sub.style.display='none';
+      toggle.addEventListener('click',function(e){
+        e.preventDefault();open=!open;
+        sub.style.display=open?'flex':'none';
+        toggle.textContent=open?'접기 ▴':'자세히 ▾';
+      });
+    }
+    var items=[].slice.call(document.querySelectorAll('[data-c="1"]'));
+    if(all){
+      all.addEventListener('change',function(){
+        items.forEach(function(i){i.checked=all.checked;});
+      });
+      items.forEach(function(i){
+        i.addEventListener('change',function(){
+          all.checked=items.every(function(x){return x.checked;});
+        });
+      });
+    }
+    function problem(){
+      if(!nm||!nm.value.trim()){return {el:nm,msg:'이름을 입력해주세요.'};}
+      if(!/^01[0-9]-\d{3,4}-\d{4}$/.test(value())){return {el:oneVisible()?one:t2,msg:'연락처를 정확히 입력해주세요.'};}
+      if(/^[01]/.test(digits(value()).substring(3,7))){return {el:oneVisible()?one:t2,msg:'전화번호 가운데 자리는 0 또는 1로 시작할 수 없습니다.'};}
+      if(priv&&!priv.checked){return {el:priv,msg:'개인정보 수집·이용 동의가 필요합니다.',expand:true};}
+      return null;
+    }
+    if(btn){btn.addEventListener('click',function(e){
+      sync();
+      var bad=problem();
+      if(bad){
+        e.preventDefault();e.stopPropagation();
+        if(bad.expand&&sub&&!open){open=true;sub.style.display='flex';if(toggle){toggle.textContent='접기 ▴';}}
+        alert(bad.msg);
+        try{bad.el.focus();}catch(err){}
+      }
+    },true);}
+    sync();
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
