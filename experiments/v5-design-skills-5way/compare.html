@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>갱년기 랜딩 디자인 스킬 5종 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ecebe8;color:#1a1a1a;font:15px/1.55 Pretendard,system-ui,sans-serif;word-break:keep-all}
+header{padding:28px 28px 8px;max-width:1200px}
+h1{margin:0 0 6px;font-size:24px;letter-spacing:-0.03em}
+header p{margin:0;color:#5b5b58;font-size:14px}
+.strip{display:flex;gap:22px;overflow-x:auto;padding:22px 28px 28px;scroll-snap-type:x proximity;scroll-padding-left:28px}
+.col{flex:0 0 390px;scroll-snap-align:start}
+.col h2{margin:0 0 2px;font-size:16px;letter-spacing:-0.02em}
+.col .src{margin:0 0 10px;font-size:12.5px;color:#7a7a76}
+.phone{width:390px;height:760px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px -20px rgba(0,0,0,.35);border:6px solid #1c1c1c}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.col ul{margin:12px 0 0;padding:0 0 0 18px;font-size:13.5px;color:#3d3d3a}
+.col li{margin:3px 0}
+.col.live h2::after{content:"현재 라이브";margin-left:8px;padding:2px 8px;border-radius:999px;background:#1c1c1c;color:#fff;font-size:11px;vertical-align:2px}
+table{border-collapse:collapse;width:calc(100% - 56px);max-width:1200px;margin:6px 28px 40px;background:#fff;border-radius:14px;overflow:hidden;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid #eceae5}
+th{background:#f6f5f2;font-weight:700;border-top:0}
+td:first-child{font-weight:700;white-space:nowrap}
+.note{max-width:1200px;margin:0 28px 10px;padding:12px 14px;border-radius:12px;background:#fff6e0;font-size:13.5px;color:#5c4a1c}
+</style></head><body>
+<header>
+  <h1>갱년기 랜딩, 디자인 스킬 5종 비교</h1>
+  <p>문구·사진·섹션 순서는 라이브 페이지와 같게 두고, 디자인만 각 스킬 규칙대로 만들었어요. 각 화면 안에서 스크롤해 보세요. 옆으로 밀면 다음 시안이 나와요.</p>
+</header>
+<div class="note">미리보기에서는 전후 사진과 원장님 사진이 회색 칸으로 보여요. 이 작업 공간에서 웹플로우 이미지 서버를 못 불러와서 그런 것이고, 웹플로우에 올리면 그대로 들어갑니다. 히어로 사진만 실제 이미지예요.</div>
+<div class="strip">
+  <div class="col live"><h2>기존</h2><p class="src">menopause-apply</p><div class="phone"><iframe src="live.html" title="기존 라이브" loading="lazy"></iframe></div>
+    <ul><li>기준점</li></ul></div>
+  <div class="col"><h2>1. Anthropic Frontend Design</h2><p class="src">anthropics/skills · frontend-design</p><div class="phone"><iframe src="s1_frontend.html" title="Frontend Design" loading="lazy"></iframe></div>
+    <ul><li>주제에서 재료를 뽑음: 약첩, 한지, 탕약, 쑥, 대추</li><li>쑥색 바탕 + 대추색 버튼, 고운바탕 제목</li><li>대담한 건 한 곳만: 한약방 간판 같은 세로쓰기 히어로</li><li>패키지 2개는 접힌 약첩 봉투 모양</li><li>AI 기본값(크림+테라코타, 대문자 라벨) 금지</li></ul></div>
+  <div class="col"><h2>2. Awesome DESIGN.md</h2><p class="src">VoltAgent/awesome-design-md · Oura</p><div class="phone"><iframe src="s2_designmd.html" title="Awesome DESIGN.md" loading="lazy"></iframe></div>
+    <ul><li>이미 있는 브랜드(오우라 링) 디자인 문서를 그대로 이식</li><li>크림, 클레이, 블랙, 실버 네 가지 배경을 번갈아 씀</li><li>얇은 세리프(300) 제목, 알약형 파란 버튼</li><li>영문 소제목(eyebrow) 12px 자간 1px</li><li>사진 모서리 40px, 카드 24px</li></ul></div>
+  <div class="col"><h2>3. Taste skill</h2><p class="src">Leonxlnx/taste-skill · 무작위 배정</p><div class="phone"><iframe src="s3_taste.html" title="Taste skill" loading="lazy"></iframe></div>
+    <ul><li>스크립트가 조합을 뽑아줌: 서비스업, 분할 히어로, 흰색+남색+주황</li><li>Schibsted Grotesk, 자간 -0.035em로 촘촘</li><li>시그니처: 스크롤하면 문장이 단어마다 진해지고 '태우는'만 주황</li><li>사진 밑 캡션 금지, 각진 버튼, 하단 검정 푸터</li></ul></div>
+  <div class="col"><h2>4. Hallmark</h2><p class="src">Nutlope/hallmark · Dose 테마</p><div class="phone"><iframe src="s4_hallmark.html" title="Hallmark Dose" loading="lazy"></iframe></div>
+    <ul><li>주제로 테마 3개를 뽑아 '약 복용' 테마 Dose 선택</li><li>종이 질감 바탕, 반투명 약통 같은 색 띠, 녹색 하나</li><li>특허번호는 약국 라벨처럼 고정폭 글꼴 + 도장</li><li>없는 수치는 만들지 않음: 그래프 막대 삭제</li><li>폼 선택지는 눌리는 플라스틱 키</li></ul></div>
+  <div class="col"><h2>5. Emil Kowalski skills</h2><p class="src">emilkowalski/skills · design-eng + apple-design</p><div class="phone"><iframe src="s5_emil.html" title="Emil Kowalski" loading="lazy"></iframe></div>
+    <ul><li>보이는 스타일보다 만졌을 때 느낌 위주</li><li>반투명 상단바, 누르면 살짝 작아지는 버튼(0.97)</li><li>사진은 스크롤 때 아래에서 드러남</li><li>전후 사진은 좌우로 미는 비교 슬라이더 + 사례 탭</li><li>후기는 옆으로 넘기는 카드, 패키지는 펼침 목록</li></ul></div>
+</div>
+<table>
+  <tr><th>스킬</th><th>성격</th><th>잘 맞는 경우</th><th>주의할 점</th></tr>
+  <tr><td>Frontend Design</td><td>주제에서 출발해 매번 다른 콘셉트를 만드는 디자인 디렉터</td><td>소재마다 확실히 다른 인상이 필요할 때</td><td>결과가 매번 크게 달라서 브랜드 일관성은 따로 잡아야 함</td></tr>
+  <tr><td>Awesome DESIGN.md</td><td>유명 브랜드 디자인 문서를 복사해 오는 방식</td><td>"OO 브랜드 느낌으로"가 분명할 때</td><td>남의 브랜드 옷이라 병의원 톤과 어긋날 수 있음</td></tr>
+  <tr><td>Taste skill</td><td>스크립트가 레이아웃·색·글꼴 조합을 무작위로 배정</td><td>시안 여러 개를 빠르게 뽑아볼 때</td><td>배정 결과가 소재와 상관없이 나올 수 있음</td></tr>
+  <tr><td>Hallmark</td><td>주제에 맞는 테마 + 엄격한 금지 규칙(가짜 수치, 영문 라벨 등)</td><td>의료광고처럼 근거 없는 표현을 피해야 할 때</td><td>규칙이 많아 기존 카피 일부(그래프 수치)를 빼게 됨</td></tr>
+  <tr><td>Emil Kowalski</td><td>애니메이션·터치 반응 같은 손맛 전문</td><td>다른 스킬로 만든 페이지의 마감 손질</td><td>단독으로는 화면 인상이 수수함</td></tr>
+</table>
+</body></html>

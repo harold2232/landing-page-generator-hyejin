@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[2] Awesome DESIGN.md — Oura</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* Awesome DESIGN.md (VoltAgent/awesome-design-md) — design-md/oura/DESIGN.md 를 그대로 따름
+   canvas #f7f1e8 cream world / ink band #000 / silver world #cccac7 · ink #1c1b1a · stone #4a4741 · action blue #2a72de (주요 CTA에만)
+   earth accents: clay #6b443d, gold #af751b, sage #849671 (밴드·데이터에만, 버튼 금지)
+   type: Editorial New → Newsreader 300 (DESIGN.md 지정 대체) + 한글 Noto Serif KR 300 / AkkuratLL → Inter + 한글 Pretendard
+   radius: pill 9999 buttons · lg 24 cards · xl 40 product images · none full-bleed · eyebrow 12px 700 uppercase tracked 1px
+   depth: flat by surface-world shift + hairline #e1dcd3, 섹션 간 넓은 여백 */
+:root{--canvas:#f7f1e8;--surface:#fff;--ink:#1c1b1a;--stone:#4a4741;--ash:#838280;--mute:#a8a5a0;--hair:#e1dcd3;--primary:#2a72de;--clay:#6b443d;--gold:#af751b;--sage:#849671;--sage-pale:#ced4b8;--silver:#cccac7;--band:#000}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 18px/1.5 Inter,Pretendard,sans-serif;word-break:keep-all}
+.serif{font-family:Newsreader,'Noto Serif KR',serif;font-weight:300}
+.eyebrow{font:700 12px/1.2 Inter,Pretendard,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--stone);margin:0 0 12px}
+.w{max-width:640px;margin:0 auto;padding:0 24px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:9999px;font:600 16px/1 Inter,Pretendard,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.pill.primary{background:var(--primary);color:#fff}
+.pill.stone{background:var(--stone);color:#fff}
+.pill:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.ann{padding:10px 24px;text-align:center;font:700 12px/1.2 Inter,Pretendard,sans-serif;letter-spacing:1px;border-bottom:1px solid var(--hair)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font-size:14px;color:var(--stone)}
+.nav b{font-family:Newsreader,'Noto Serif KR',serif;font-weight:400;font-size:20px;color:var(--stone)}
+.hero{padding:28px 0 64px}
+.hero h1{font-size:48px;line-height:1.1;margin:0 0 18px}
+.hero .lead{font-size:24px;line-height:1.3;color:var(--stone);margin:0 0 28px}
+.hero .img{margin-top:36px;aspect-ratio:274/224;border-radius:40px;background:#e8e2d7 url(__HERO__) center/cover no-repeat}
+</style>
+<div class="ann">최근 7일 동안 263명이 신청했어요</div>
+<nav class="nav"><b>짱한의원</b><span>갱년기 패키지</span></nav>
+<section class="hero"><div class="w">
+  <p class="eyebrow">Menopause care</p>
+  <h1 class="serif">갱년기 이후 시작된 체중고민</h1>
+  <p class="lead serif">혼자 고민하지 마세요.</p>
+  <a class="pill primary" href="#apply">무료 체질 상담 신청</a>
+  <div class="img" role="img" aria-label="갱년기 여성 사진"></div>
+</div></section>
+
+<style>
+.band-clay{background:var(--clay);color:#fff;padding:64px 0}
+.band-clay .eyebrow{color:#e9d9c6}
+.band-clay h2{font-size:40px;line-height:1.15;margin:0 0 14px}
+.band-clay p{margin:0 0 28px;color:#f1e6d8}
+.pk{display:grid;gap:12px}
+.pk div{background:var(--canvas);color:var(--ink);border-radius:24px;padding:24px}
+.pk h3{margin:0 0 8px;font:400 32px/1.25 Inter,Pretendard,sans-serif;font-size:24px}
+.pk ul{margin:0;padding:0;list-style:none;color:var(--stone);font-size:16px}
+.pk li{padding:8px 0;border-top:1px solid var(--hair)}
+.band-clay small{display:block;margin-top:16px;font-size:13px;color:#e9d9c6}
+</style>
+<section class="band-clay"><div class="w">
+  <p class="eyebrow">Free consultation · First 30</p>
+  <h2 class="serif">다이어트 체질 상담 100% 무료</h2>
+  <p>선착순 30명 한정, 대표원장 1:1 맞춤 진맥과 진단까지. 확장이전 추가혜택을 함께 드립니다.</p>
+  <div class="pk">
+    <div><h3>환 패키지</h3><ul><li>지방분해약침</li><li>바디리프팅 (엑소웨이브)</li></ul></div>
+    <div><h3>한약 패키지</h3><ul><li>지방분해약침</li><li>듀얼토닝</li><li>퓨라셀 증정</li></ul></div>
+  </div>
+  <small>* 3개월 이상 패키지 구매 시 증정됩니다.</small>
+</div></section>
+
+<style>
+.sci{padding:88px 0 72px}
+.sci h2{font-size:40px;line-height:1.15;margin:0 0 14px}
+.sci p.body{color:var(--stone);margin:0 0 36px}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair)}
+.stats div{padding:22px 0;border-bottom:1px solid var(--hair)}
+.stats div:nth-child(odd){padding-right:16px;border-right:1px solid var(--hair)}
+.stats div:nth-child(even){padding-left:16px}
+.stats b{display:block;font:400 40px/1.25 Inter,Pretendard,sans-serif;color:var(--ink)}
+.stats span{font-size:14px;color:var(--ash)}
+.chart{margin-top:36px;background:var(--surface);border-radius:24px;padding:24px}
+.bar{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;font-size:14px;color:var(--stone);margin:10px 0}
+.bar .t{height:10px;border-radius:9999px;background:var(--sage-pale);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:9999px;background:var(--sage)}
+.bar.after .t i{background:var(--gold)}
+.chart h3{margin:0 0 6px;font:600 16px Inter,Pretendard,sans-serif}
+.chart h3+p{margin:0 0 10px;font-size:14px;color:var(--ash)}
+</style>
+<section class="sci"><div class="w">
+  <p class="eyebrow">How it works</p>
+  <h2 class="serif">스스로 지방을 태우는 몸으로 바꿉니다</h2>
+  <p class="body">처방 약재가 교감신경에 작용해 열 생성과 에너지 소비를 높이고, 인슐린 분비를 억제해 지방 축적을 막습니다.</p>
+  <div class="stats">
+    <div><b>증가</b><span>기초대사량</span></div>
+    <div><b>1:1</b><span>체질별 처방</span></div>
+    <div><b>등록</b><span>특허 제10-2758758호</span></div>
+    <div><b>출원</b><span>제10-2023-0065086호 심사 중</span></div>
+  </div>
+  <div class="chart">
+    <h3>복용 전과 후</h3><p>먹어도 쉽게 쌓이지 않게</p>
+    <div class="bar"><span>혈당 상승 폭</span><div class="t"><i style="width:84%"></i></div></div>
+    <div class="bar after"><span>복용 후</span><div class="t"><i style="width:36%"></i></div></div>
+    <div class="bar"><span>인슐린</span><div class="t"><i style="width:78%"></i></div></div>
+    <div class="bar after"><span>복용 후</span><div class="t"><i style="width:32%"></i></div></div>
+    <div class="bar"><span>지방 축적</span><div class="t"><i style="width:82%"></i></div></div>
+    <div class="bar after"><span>복용 후</span><div class="t"><i style="width:26%"></i></div></div>
+  </div>
+</div></section>
+
+<style>
+.inkband{background:var(--band);color:#fff;padding:72px 0}
+.inkband .eyebrow{color:var(--mute)}
+.inkband h2{font-size:40px;line-height:1.15;margin:0 0 28px}
+.rv{border-top:1px solid #2b2b2e;padding:22px 0}
+.rv p{margin:0 0 10px;font:300 22px/1.4 Newsreader,'Noto Serif KR',serif}
+.rv span{font-size:14px;color:var(--mute)}
+</style>
+<section class="inkband"><div class="w">
+  <p class="eyebrow">Real stories</p>
+  <h2 class="serif">실제 내원 고객 후기</h2>
+  <div class="rv"><p>"제 나이에 맞는 무리 없는 코스를 추천해주셨습니다. 몸도 가벼워지고 얼굴도 환해졌어요."</p><span>한○○ 님 · 61세 · 복합 케어</span></div>
+  <div class="rv"><p>"비움-태움-채움 3단계로 두 달 만에 8kg 감량했어요. 굶지 않고 건강하게."</p><span>김○○ 님 · 34세 · 다이어트</span></div>
+  <div class="rv"><p>"폐경 후 안 빠지던 뱃살이 한약 먹으면서 정말 빠지기 시작했어요."</p><span>이○○ 님 · 52세 · 다이어트</span></div>
+</div></section>
+
+<style>
+.silver{background:linear-gradient(180deg,#ececec,var(--silver));padding:72px 0}
+.silver h2{font-size:40px;line-height:1.15;margin:0 0 24px}
+.silver .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.silver .g div{aspect-ratio:3/4;border-radius:24px;background:#dcdad6 center/cover no-repeat;position:relative;overflow:hidden}
+.silver .g span{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:9999px;background:rgba(255,255,255,.85);font:700 12px Inter,Pretendard,sans-serif;letter-spacing:1px;text-transform:uppercase}
+</style>
+<section class="silver"><div class="w">
+  <p class="eyebrow">4 weeks</p>
+  <h2 class="serif">회원님들의 4주간의 변화</h2>
+  <div class="g">
+    <div style="background-image:url('__BA1B__')"><span>Before</span></div><div style="background-image:url('__BA1A__')"><span>After</span></div>
+    <div style="background-image:url('__BA2B__')"><span>Before</span></div><div style="background-image:url('__BA2A__')"><span>After</span></div>
+    <div style="background-image:url('__BA3B__')"><span>Before</span></div><div style="background-image:url('__BA3A__')"><span>After</span></div>
+  </div>
+</div></section>
+
+<style>
+.dr{padding:72px 0 40px}
+.dr .img{aspect-ratio:10/7;border-radius:24px;background:#e8e2d7 url('__DOCTOR__') center bottom/cover no-repeat;margin-bottom:24px}
+.dr blockquote{margin:0;font:300 26px/1.3 Newsreader,'Noto Serif KR',serif}
+.dr cite{display:block;margin-top:12px;font:400 14px Inter,Pretendard,sans-serif;color:var(--ash);font-style:normal}
+</style>
+<section class="dr"><div class="w">
+  <div class="img" role="img" aria-label="대표원장"></div>
+  <blockquote>"15년 임상실험의 결과, 건강한 다이어트를 책임지겠습니다."</blockquote>
+  <cite>짱한의원 대표원장</cite>
+</div></section>
+
+<style>
+.ap{padding:40px 0 80px;border-top:1px solid var(--hair)}
+.ap h2{font-size:40px;line-height:1.15;margin:0 0 24px}
+.ap label{display:block;font:400 14px Inter,Pretendard,sans-serif;color:var(--stone);margin-bottom:14px}
+.ap input,.ap select{display:block;width:100%;margin-top:6px;min-height:52px;padding:0 16px;border-radius:12px;border:0;background:var(--stone);color:#fff;font:16px Inter,Pretendard,sans-serif}
+.ap input::placeholder{color:#cfcac2}
+.ap .pill{width:100%;margin-top:8px}
+</style>
+<section class="ap" id="apply"><div class="w">
+  <p class="eyebrow">Apply</p>
+  <h2 class="serif">무료 체질 상담 신청</h2>
+  <form onsubmit="event.preventDefault()">
+    <label>이름<input placeholder="이름" autocomplete="name"></label>
+    <label>연락처<input type="tel" placeholder="010-0000-0000" inputmode="numeric"></label>
+    <label>관심있는 다이어트 이벤트<select><option>프리미엄 한약 다이어트</option><option>갱년기 다이어트 (체질개선)</option><option>고민 부위 집중 다이어트</option></select></label>
+    <button class="pill primary" type="submit">신청하고 혜택 받기</button>
+  </form>
+</div></section>
+</body></html>

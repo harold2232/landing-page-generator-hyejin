@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[5] Emil Kowalski skills</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* Emil Kowalski skills (emilkowalski/skills) — emil-design-eng + apple-design
+   이 스킬은 "보이는 스타일"보다 "만졌을 때의 느낌"을 다룸. 그래서 화면은 조용하게, 손에 닿는 디테일에 집중.
+   - 시스템 서체 우선(apple-design §15): Pretendard(한글 시스템 서체 대용), 큰 글자는 음수 자간, 작은 글자는 0
+   - 반투명 머티리얼 헤더(backdrop-filter) + 경계선 대신 스크롤 엣지 페이드(§12)
+   - 버튼: 누르는 순간 scale(.97), 160ms, 강한 ease-out(0.23,1,0.32,1) — ease-in 금지
+   - 등장은 opacity+translateY(작게)+blur, scale(0)에서 시작 금지, 순차 지연 40ms
+   - 사진은 스크롤 때 clip-path inset으로 아래에서 드러남(1회)
+   - 전후 사진은 clip-path 비교 슬라이더(드래그 1:1 추적, pointer capture)
+   - 폼 선택지는 탭처럼 색이 미끄러지는 세그먼트(clip-path로 같은 목록 복제)
+   - transform/opacity만 애니메이션, prefers-reduced-motion이면 전부 끔, 터치 기기는 hover 효과 없음 */
+:root{--bg:#f5f5f3;--surface:#fff;--ink:#141414;--ink2:#4b4b4b;--mute:#8a8a86;--line:rgba(0,0,0,.08);--accent:#1f6b4f;--accent-soft:#e3efe9;
+--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Pretendard,system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:700}
+h1{font-size:36px;line-height:1.12;letter-spacing:-0.035em}
+h2{font-size:26px;line-height:1.2;letter-spacing:-0.03em}
+h3{font-size:18px;line-height:1.3;letter-spacing:-0.015em}
+.w{max-width:560px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.btn{-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;width:100%;height:54px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:600 16px Pretendard,system-ui,sans-serif;letter-spacing:-0.01em;text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#2a2a2a}}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rise{opacity:0;transform:translateY(8px);filter:blur(4px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out),filter 500ms var(--ease-out);transition-delay:calc(var(--i,0) * 40ms)}
+.rise.in{opacity:1;transform:none;filter:none}
+.reveal{clip-path:inset(0 0 100% 0);transition:clip-path 900ms var(--ease-out)}
+.reveal.in{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.rise,.reveal{opacity:1;transform:none;filter:none;clip-path:none;transition:none}*{transition-duration:0ms!important;animation:none!important}}
+</style></head><body>
+
+<style>
+.bar{position:sticky;top:0;z-index:10;background:rgba(245,245,243,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(rgba(245,245,243,.7),rgba(245,245,243,0));pointer-events:none}
+.bar .w{display:flex;align-items:center;justify-content:space-between;height:54px}
+.bar b{font-size:16px;letter-spacing:-0.02em}
+.bar a{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;padding:8px 12px;margin-right:-12px;border-radius:10px;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.bar a:active{transform:scale(.97);background:var(--accent-soft)}
+.hero{padding:20px 0 48px}
+.hero .live{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;font-size:14px;color:var(--ink2)}
+.hero .live i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(31,107,79,.4);animation:pulse 2.4s var(--ease-out) infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(31,107,79,0)}100%{box-shadow:0 0 0 0 rgba(31,107,79,0)}}
+.hero .sub{margin:12px 0 24px;font-size:18px;color:var(--ink2);letter-spacing:-0.01em}
+.hero .ph{aspect-ratio:274/224;border-radius:22px;background:#e6e5e1 url(__HERO__) center/cover no-repeat;margin-bottom:20px}
+</style>
+<header class="bar"><div class="w"><b>짱한의원</b><a href="#apply">상담 신청</a></div></header>
+<section class="hero"><div class="w">
+  <span class="live rise" style="--i:0"><i></i>최근 7일 동안 263명이 신청했어요</span>
+  <h1 class="rise" style="--i:1">갱년기 이후<br>시작된 체중고민</h1>
+  <p class="sub rise" style="--i:2">혼자 고민하지 마세요.</p>
+  <div class="ph reveal" role="img" aria-label="갱년기 여성 사진"></div>
+  <a class="btn rise" style="--i:3" href="#apply">무료 체질 상담 신청</a>
+</div></section>
+
+<style>
+.offer .card{background:var(--surface);border-radius:22px;padding:24px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.08)}
+.offer .card p{margin:10px 0 0;color:var(--ink2)}
+.offer details{margin-top:12px;background:var(--surface);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.offer summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 200ms ease}
+.offer summary::-webkit-details-marker{display:none}
+.offer summary:active{background:#fafaf8}
+.offer summary svg{transition:transform 250ms var(--ease-out)}
+.offer details[open] summary svg{transform:rotate(180deg)}
+.offer details ul{margin:0;padding:0 20px 18px;list-style:none;color:var(--ink2)}
+.offer details li{padding:8px 0;border-top:1px solid var(--line)}
+.offer details[open] ul{animation:open 300ms var(--ease-out)}
+@keyframes open{from{opacity:0;transform:translateY(-4px)}}
+.offer small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
+</style>
+<section class="offer"><div class="w">
+  <div class="card rise"><h2>선착순 30명,<br>체질 상담 100% 무료</h2><p>대표원장 1:1 맞춤 진맥과 진단까지 받고, 확장이전 추가혜택을 함께 드려요.</p></div>
+  <details class="rise" style="--i:1" open><summary>환 패키지<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><ul><li>지방분해약침</li><li>바디리프팅 (엑소웨이브)</li></ul></details>
+  <details class="rise" style="--i:2"><summary>한약 패키지<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><ul><li>지방분해약침</li><li>듀얼토닝</li><li>퓨라셀 증정</li></ul></details>
+  <small>* 3개월 이상 패키지 구매 시 증정됩니다.</small>
+</div></section>
+
+<style>
+.how p.lead{margin:12px 0 24px;color:var(--ink2)}
+.rows{background:var(--surface);border-radius:22px;padding:6px 20px}
+.rows .r{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.rows .r:first-child{border-top:0}
+.rows .r span{color:var(--ink2)}
+.rows .r b{font-weight:600;font-variant-numeric:tabular-nums}
+.rows .r b.up{color:var(--accent)}
+.pat{margin-top:12px;background:var(--surface);border-radius:22px;padding:20px}
+.pat p{margin:8px 0 0;color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums}
+</style>
+<section class="how"><div class="w">
+  <h2 class="rise">스스로 지방을 태우는 몸으로</h2>
+  <p class="lead rise" style="--i:1">처방 약재가 교감신경에 작용해 열 생성과 에너지 소비를 높이고, 인슐린 분비를 억제해 지방 축적을 막습니다.</p>
+  <div class="rows rise" style="--i:2">
+    <div class="r"><span>기초대사량</span><b class="up">높아짐</b></div>
+    <div class="r"><span>혈당 상승 폭</span><b>완만해짐</b></div>
+    <div class="r"><span>인슐린 분비</span><b>억제</b></div>
+    <div class="r"><span>지방 축적</span><b>줄어듦</b></div>
+  </div>
+  <div class="pat rise" style="--i:3"><h3>특허 받은 약재, 체질별 1:1 처방</h3><p>특허 등록 제10-2758758호<br>특허 출원 제10-2023-0065086호 (심사 중)</p></div>
+</div></section>
+
+<style>
+.ba h2{margin-bottom:8px}
+.ba .hint{margin:0 0 18px;color:var(--mute);font-size:14px}
+.cmp{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#e6e5e1;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;margin-bottom:14px}
+.cmp .im{position:absolute;inset:0;background:center/cover no-repeat}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.15)}
+.cmp .handle::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 2px 10px rgba(0,0,0,.15);transition:transform 160ms var(--ease-out)}
+.cmp.drag .handle::after{transform:scale(.92)}
+.cmp .lb{position:absolute;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:12px;font-weight:600}
+.cmp .lb.l{left:12px}.cmp .lb.r{right:12px}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#e9e9e6;border-radius:12px;padding:3px;margin-bottom:14px}
+.tabs button{position:relative;z-index:1;height:36px;border:0;background:none;font:600 14px Pretendard,system-ui,sans-serif;color:var(--ink2);cursor:pointer;transition:color 200ms ease}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs .pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:9px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);transition:transform 300ms var(--ease-out)}
+</style>
+<section class="ba"><div class="w">
+  <h2 class="rise">회원님들의 4주간의 변화</h2>
+  <p class="hint rise" style="--i:1">사진을 좌우로 밀어서 비교해 보세요</p>
+  <div class="tabs" role="tablist"><span class="pill"></span><button role="tab" aria-selected="true">사례 1</button><button role="tab" aria-selected="false">사례 2</button><button role="tab" aria-selected="false">사례 3</button></div>
+  <div class="cmp" id="cmp" aria-label="4주 전후 비교">
+    <div class="im before" style="background-image:url('__BA1B__')"></div>
+    <div class="im after" style="background-image:url('__BA1A__')"></div>
+    <div class="handle"></div><span class="lb l">4주 전</span><span class="lb r">4주 후</span>
+  </div>
+</div></section>
+
+<style>
+.rv h2{margin-bottom:18px}
+.rv .track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+.rv .track::-webkit-scrollbar{display:none}
+.rv article{flex:0 0 82%;scroll-snap-align:start;background:var(--surface);border-radius:22px;padding:22px 20px}
+.rv article p{margin:0 0 14px;line-height:1.6}
+.rv article span{font-size:13px;color:var(--mute)}
+</style>
+<section class="rv"><div class="w">
+  <h2 class="rise">실제 내원 고객 후기</h2>
+  <div class="track">
+    <article class="rise" style="--i:1"><p>나이 때문에 망설였는데 제 나이에 맞는 무리 없는 코스를 추천해주셨습니다. 몸도 가벼워지고 얼굴도 환해졌어요.</p><span>한○○ 님 · 61세 · 복합 케어</span></article>
+    <article class="rise" style="--i:2"><p>비움-태움-채움 3단계로 두 달 만에 8kg 감량했어요. 굶지 않고 건강하게 빠진 게 만족스러워요.</p><span>김○○ 님 · 34세 · 다이어트</span></article>
+    <article class="rise" style="--i:3"><p>폐경 후 운동해도 안 빠지던 뱃살이 한약 먹으면서 정말 빠지기 시작했어요.</p><span>이○○ 님 · 52세 · 다이어트</span></article>
+  </div>
+</div></section>
+
+<style>
+.dr .ph{aspect-ratio:10/7;border-radius:22px;background:#e6e5e1 url('__DOCTOR__') center bottom/cover no-repeat;margin-bottom:18px}
+.dr p{margin:0;font-size:22px;line-height:1.4;font-weight:600;letter-spacing:-0.025em}
+.dr small{display:block;margin-top:8px;color:var(--mute)}
+</style>
+<section class="dr"><div class="w">
+  <div class="ph reveal" role="img" aria-label="대표원장"></div>
+  <p class="rise">15년 임상실험의 결과, 건강한 다이어트를 책임지겠습니다.</p>
+  <small class="rise" style="--i:1">짱한의원 대표원장</small>
+</div></section>
+
+<style>
+.ap .form{background:var(--surface);border-radius:22px;padding:22px 20px}
+.ap h2{margin-bottom:18px}
+.ap label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:14px}
+.ap input{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fafaf8;font:16px Pretendard,system-ui,sans-serif;color:var(--ink);transition:border-color 200ms ease,background-color 200ms ease}
+.ap input:focus{border-color:var(--accent);background:#fff}
+.ap .seg{display:grid;gap:6px;margin:6px 0 18px}
+.ap .seg label{margin:0}
+.ap .seg input{position:absolute;opacity:0;width:1px;height:1px}
+.ap .seg span{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 14px;border-radius:12px;background:#fafaf8;border:1px solid var(--line);font-weight:500;color:var(--ink);cursor:pointer;transition:background-color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
+.ap .seg span:active{transform:scale(.98)}
+.ap .seg span::after{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid #c9c9c4;transition:border-width 200ms var(--ease-out),border-color 200ms ease}
+.ap .seg input:checked+span{background:var(--accent-soft);border-color:var(--accent)}
+.ap .seg input:checked+span::after{border:5px solid var(--accent)}
+.ap .seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.ap .btn.ok{background:var(--accent)}
+.ap .done{display:none;margin-top:12px;text-align:center;color:var(--accent);font-weight:600}
+.ap form.sent .done{display:block;animation:open 300ms var(--ease-out)}
+</style>
+<section class="ap" id="apply"><div class="w">
+  <h2 class="rise">무료 체질 상담 신청</h2>
+  <form class="form rise" style="--i:1" onsubmit="event.preventDefault();this.classList.add('sent')">
+    <label>이름<input autocomplete="name"></label>
+    <label>연락처<input type="tel" inputmode="numeric" autocomplete="tel"></label>
+    <p style="margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink2)">관심있는 다이어트 이벤트</p>
+    <div class="seg">
+      <label><input type="radio" name="p" checked><span>프리미엄 한약 다이어트</span></label>
+      <label><input type="radio" name="p"><span>갱년기 다이어트 (체질개선)</span></label>
+      <label><input type="radio" name="p"><span>고민 부위 집중 다이어트</span></label>
+    </div>
+    <button class="btn ok" type="submit">신청하고 혜택 받기</button>
+    <p class="done">신청이 접수됐어요</p>
+  </form>
+</div></section>
+
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rise,.reveal').forEach(function(el){io.observe(el)});
+  var c=document.getElementById('cmp');
+  function set(e){var r=c.getBoundingClientRect();var x=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));c.style.setProperty('--x',x+'%')}
+  c.addEventListener('pointerdown',function(e){c.setPointerCapture(e.pointerId);c.classList.add('drag');set(e)});
+  c.addEventListener('pointermove',function(e){if(c.hasPointerCapture(e.pointerId))set(e)});
+  ['pointerup','pointercancel'].forEach(function(t){c.addEventListener(t,function(){c.classList.remove('drag')})});
+  var sets=[['__BA1B__','__BA1A__'],['__BA2B__','__BA2A__'],['__BA3B__','__BA3A__']];
+  var tabs=document.querySelectorAll('.tabs button'),pill=document.querySelector('.tabs .pill');
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){
+    tabs.forEach(function(t){t.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');
+    pill.style.transform='translateX('+(i*100)+'%)';
+    c.querySelector('.before').style.backgroundImage="url('"+sets[i][0]+"')";
+    c.querySelector('.after').style.backgroundImage="url('"+sets[i][1]+"')";
+    c.style.setProperty('--x','50%');
+  })});
+})();
+</script>
+</body></html>
