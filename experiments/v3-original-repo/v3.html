@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>[v3] 원본 레포 방식 — 갱년기 패키지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 원본 uxjoseph/landing-page-generator 규칙을 그대로 따름
+   - 13섹션 (references/13-section-guide.md), 섹션 높이 800/600/500/700/400/600/800/500/700/500/400/400/600
+   - 디자인 결정 로직 (agents/04-design-direction.md): 긴급성 높음 → sales, 브랜드 컬러 있음 → primary 반영
+   - sales 프리셋 (references/design-specs.md): 버튼 0px·강한 그림자·펄스, 헤드라인 Black, 형광 하이라이트, 뱃지 다수
+   - 폭 1200px 고정, 섹션 배경 밝음/어두움 교차, 행간 헤드라인 1.2 / 본문 1.6 */
+:root{--primary:#e8356f;--primary-dk:#b81d52;--secondary:#ff5890;--accent:#FBBF24;--bg-sales:#FFFBEB;--gray:#F3F4F6;--text:#1F2937;--text2:#6B7280;--line:#E5E7EB}
+*{box-sizing:border-box}
+body{margin:0;background:#ddd;font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+.page{width:1200px;margin:0 auto;background:#fff}
+section{position:relative;width:1200px;padding:64px 48px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.g{background:var(--gray)} .w{background:#fff}
+h2{margin:0 0 14px;font-size:44px;line-height:1.2;font-weight:900;letter-spacing:-.02em}
+.sub{margin:0;font-size:22px;line-height:1.4;font-weight:600;color:var(--text2)}
+p,li{font-size:18px;line-height:1.6}
+.hl{background:linear-gradient(transparent 55%,var(--accent) 55%);padding:0 4px}
+.badge{display:inline-block;padding:6px 14px;border-radius:4px;background:var(--accent);color:var(--text);font-size:14px;font-weight:700}
+.badge.p{background:var(--primary);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:64px;padding:16px 48px;border-radius:0;background:var(--accent);color:var(--text);font-size:22px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 4px 6px rgba(0,0,0,.05);text-align:left}
+.ic{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff;background:var(--primary)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="page">
+
+<!-- 01 Hero 800 : Primary 그라데이션 + 긴급성 배지 + CTA -->
+<style>
+.s01{height:800px;padding:0;color:#fff;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dk) 100%);flex-direction:row;justify-content:space-between;text-align:left}
+.s01 .txt{width:620px;padding:0 0 0 72px;z-index:2}
+.s01 .ph{position:absolute;right:0;top:0;width:560px;height:800px;background:url(__HERO__) center/cover no-repeat}
+.s01 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--primary-dk) 0%,rgba(184,29,82,0) 40%)}
+.s01 .urg{position:absolute;top:36px;right:40px;z-index:3;font-size:18px;padding:10px 18px}
+.s01 h1{margin:18px 0 18px;font-size:68px;line-height:1.2;font-weight:900;letter-spacing:-.02em}
+.s01 h1 .hl{color:var(--text)}
+.s01 .sub{color:rgba(255,255,255,.9);font-size:26px;margin-bottom:40px}
+</style>
+<section class="s01">
+  <span class="badge urg">⏰ 선착순 30명 한정</span>
+  <div class="txt">
+    <span class="badge">확장이전 기념 이벤트</span>
+    <h1>갱년기 뱃살,<br><span class="hl">체질부터</span> 바꾸면<br>달라집니다</h1>
+    <p class="sub">갱년기 이후 체중이 늘어난 분을 위한<br>1:1 체질 맞춤 한방 다이어트</p>
+    <span class="btn">무료 체질 상담 신청하기 →</span>
+  </div>
+  <div class="ph" role="img" aria-label="히어로 사진"></div>
+</section>
+
+<!-- 02 Pain 600 : 연한 회색, 공감 질문 + 페인 4개 + 감정 훅 -->
+<style>
+.s02{height:600px}
+.s02 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:40px 0 34px;width:100%}
+.s02 .card{text-align:center;padding:30px 20px}
+.s02 .card .e{font-size:44px;line-height:1;margin-bottom:16px}
+.s02 .card b{display:block;font-size:20px;line-height:1.4}
+.s02 .hook{font-size:24px;font-weight:700}
+</style>
+<section class="s02 g">
+  <h2>혹시 이런 고민 있으신가요?</h2>
+  <div class="grid">
+    <div class="card"><div class="e">🍚</div><b>먹는 양은 그대로인데<br>뱃살만 늘어요</b></div>
+    <div class="card"><div class="e">🔁</div><b>예전 다이어트 방법이<br>더 이상 안 통해요</b></div>
+    <div class="card"><div class="e">⚖️</div><b>운동을 해도<br>체중이 그대로예요</b></div>
+    <div class="card"><div class="e">😮‍💨</div><b>몸이 늘 붓고<br>무겁게 느껴져요</b></div>
+  </div>
+  <p class="hook">나이 탓이라고 넘기기엔, <span class="hl">매일이 불편하셨죠.</span></p>
+</section>
+
+<!-- 03 Problem 500 : 흰색, 반전 훅 + 진짜 원인 3개 + 관점 전환 -->
+<style>
+.s03{height:500px}
+.s03 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:34px 0 26px;width:100%}
+.s03 .card{display:flex;gap:16px;align-items:flex-start}
+.s03 .card b{display:block;font-size:20px;margin-bottom:6px}
+.s03 .card p{margin:0;font-size:16px;color:var(--text2)}
+.s03 .turn{font-size:22px;font-weight:800;color:var(--primary)}
+</style>
+<section class="s03 w">
+  <h2>살이 안 빠지는 건 <span class="hl">당신 탓이 아닙니다</span></h2>
+  <div class="row">
+    <div class="card"><span class="ic">1</span><div><b>기초대사량 감소</b><p>같은 양을 먹어도 몸이 쓰는 에너지가 줄어듭니다</p></div></div>
+    <div class="card"><span class="ic">2</span><div><b>인슐린 흐름 변화</b><p>먹은 것이 지방으로 쌓이기 쉬운 몸이 됩니다</p></div></div>
+    <div class="card"><span class="ic">3</span><div><b>체질을 무시한 방법</b><p>모두에게 같은 다이어트는 갱년기 몸에 맞지 않습니다</p></div></div>
+  </div>
+  <p class="turn">그래서 갱년기 다이어트는 체질부터 봐야 합니다.</p>
+</section>
+
+<!-- 04 Story 700 : 연한 회색, Before → 전환점 → After + 증거 (실제 후기 + B/A 사진) -->
+<style>
+.s04{height:700px}
+.s04 .flow{display:grid;grid-template-columns:1fr 120px 1fr;gap:16px;align-items:center;margin-top:34px;width:100%}
+.s04 .side{text-align:left}
+.s04 .pic{height:300px;border-radius:14px;background:#fff center/cover no-repeat;border:1px solid var(--line);position:relative}
+.s04 .pic span{position:absolute;top:14px;left:14px}
+.s04 .side p{margin:16px 0 0;font-size:18px}
+.s04 .mid{text-align:center;font-weight:800;color:var(--primary);font-size:16px}
+.s04 .mid i{display:block;font-style:normal;font-size:40px;line-height:1}
+.s04 .by{margin-top:22px;font-size:15px;color:var(--text2)}
+</style>
+<section class="s04 g">
+  <h2>"폐경 후 안 빠지던 뱃살이 빠지기 시작했어요"</h2>
+  <p class="sub">이○○ 님 · 52세의 이야기</p>
+  <div class="flow">
+    <div class="side"><div class="pic" style="background-image:url('__BA1B__')"><span class="badge">BEFORE</span></div><p>아무리 운동해도 <b>안 빠지던 뱃살</b></p></div>
+    <div class="mid"><i>→</i>체질 맞춤<br>한약 처방</div>
+    <div class="side"><div class="pic" style="background-image:url('__BA1A__')"><span class="badge p">AFTER</span></div><p><span class="hl">정말 빠지기 시작했어요</span></p></div>
+  </div>
+  <p class="by">* 회원님의 4주간 변화 사진 · 개인차가 있을 수 있습니다</p>
+</section>
+
+<!-- 05 Solution 400 : 흰색, 제품명 + 한 줄 정의 + 타겟 -->
+<style>
+.s05{height:400px}
+.s05 .for{font-size:18px;font-weight:700;color:var(--primary);margin:0 0 12px}
+.s05 .name{margin:0 0 16px;font-size:56px;line-height:1.2;font-weight:900;letter-spacing:-.02em}
+.s05 .one{font-size:22px;color:var(--text2);margin:0}
+</style>
+<section class="s05 w">
+  <p class="for">갱년기 이후 체중이 늘어난 분을 위한</p>
+  <p class="name">짱한의원 <span class="hl">갱년기 패키지</span></p>
+  <p class="one">특허 약재 기반 1:1 체질 처방 + 지방분해약침 + 바디리프팅</p>
+</section>
+
+<!-- 06 How It Works 600 : 연한 회색, 4단계 -->
+<style>
+.s06{height:600px}
+.s06 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:40px 0 30px;width:100%}
+.s06 .card{text-align:center;position:relative}
+.s06 .card .ic{margin:0 auto 16px;width:56px;height:56px;font-size:24px}
+.s06 .card b{display:block;font-size:20px;margin-bottom:6px}
+.s06 .card p{margin:0;font-size:16px;color:var(--text2)}
+.s06 .end{font-size:22px;font-weight:800}
+</style>
+<section class="s06 g">
+  <h2>이렇게 진행됩니다</h2>
+  <div class="steps">
+    <div class="card"><span class="ic">1</span><b>무료 상담 신청</b><p>이름·연락처만 남기면 끝</p></div>
+    <div class="card"><span class="ic">2</span><b>1:1 진맥·진단</b><p>대표원장이 직접 체질 확인</p></div>
+    <div class="card"><span class="ic">3</span><b>체질 맞춤 처방</b><p>한약 또는 환 패키지</p></div>
+    <div class="card"><span class="ic">4</span><b>집중 관리</b><p>지방분해약침 · 바디리프팅</p></div>
+  </div>
+  <p class="end">상담부터 관리까지, <span class="hl">한 곳에서 끝까지</span></p>
+</section>
+
+<!-- 07 Social Proof 800 : 흰색, 숫자 증거 3개 + 실제 후기 3개 -->
+<style>
+.s07{height:800px}
+.s07 .stats{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin:30px 0 36px;border-top:3px solid var(--primary);border-bottom:1px solid var(--line)}
+.s07 .st{padding:26px 10px}
+.s07 .st b{display:block;font-size:46px;font-weight:900;color:var(--primary);line-height:1.2}
+.s07 .st span{font-size:16px;color:var(--text2)}
+.s07 .rv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%}
+.s07 .card .stars{color:var(--accent);font-size:20px;letter-spacing:2px}
+.s07 .card b{display:block;font-size:19px;margin:8px 0}
+.s07 .card p{margin:0 0 14px;font-size:16px;color:#4B5563}
+.s07 .card .who{font-size:14px;font-weight:700;color:var(--text2)}
+</style>
+<section class="s07 w">
+  <h2>먼저 경험한 분들의 이야기</h2>
+  <div class="stats">
+    <div class="st"><b>263명</b><span>최근 7일 신청</span></div>
+    <div class="st"><b>15년</b><span>임상 경험</span></div>
+    <div class="st"><b>특허 등록</b><span>제10-2758758호</span></div>
+  </div>
+  <div class="rv">
+    <div class="card"><div class="stars">★★★★★</div><b>60대도 늦지 않았어요</b><p>제 나이에 맞는 <span class="hl">무리 없는 코스를 추천</span>해주셨습니다. 몸도 가벼워지고 얼굴도 환해진 느낌이라 매우 만족합니다.</p><span class="who">한○○ 님 · 61세 · 복합 케어</span></div>
+    <div class="card"><div class="stars">★★★★★</div><b>출산 후 8kg, 드디어 빠졌어요</b><p>비움-태움-채움 3단계로 <span class="hl">두 달 만에 8kg 감량</span>했어요. 굶지 않고 건강하게 빠진 게 가장 만족스럽습니다.</p><span class="who">김○○ 님 · 34세 · 다이어트</span></div>
+    <div class="card"><div class="stars">★★★★★</div><b>갱년기 뱃살, 처음으로 빠졌습니다</b><p>폐경 후 안 빠지던 뱃살이 한약 먹으면서 <span class="hl">정말 빠지기 시작했어요</span>. 갱년기 몸 상태를 잘 이해해주셨습니다.</p><span class="who">이○○ 님 · 52세 · 다이어트</span></div>
+  </div>
+</section>
+
+<!-- 08 Authority 500 : 연한 회색, 사진 + 이력 + 진정성 메시지 -->
+<style>
+.s08{height:500px;flex-direction:row;gap:56px;text-align:left}
+.s08 .dr{flex:0 0 360px;height:360px;border-radius:50%;background:#fff url('__DOCTOR__') center bottom/cover no-repeat;border:6px solid #fff;box-shadow:0 4px 6px rgba(0,0,0,.05)}
+.s08 h2{font-size:40px}
+.s08 ul{list-style:none;margin:18px 0 22px;padding:0}
+.s08 li{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;margin-bottom:8px}
+.s08 li::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-size:15px;font-weight:900}
+.s08 .msg{margin:0;font-size:20px;color:var(--text2);font-style:italic}
+</style>
+<section class="s08 g">
+  <div class="dr" role="img" aria-label="대표원장 사진"></div>
+  <div>
+    <span class="badge p">대표원장</span>
+    <h2>갱년기 몸을 아는 한의사가<br>직접 진료합니다</h2>
+    <ul>
+      <li>15년 임상 경험</li>
+      <li>특허 등록 약재 (제10-2758758호)</li>
+      <li>특허 출원 (제10-2023-0065086호, 심사 진행 중)</li>
+    </ul>
+    <p class="msg">"15년의 임상 경험으로, 갱년기 다이어트를 책임지겠습니다."</p>
+  </div>
+</section>
+
+<!-- 09 Benefits 700 : Primary + 투명도, 핵심 혜택 + 보너스 -->
+<style>
+.s09{height:700px;background:rgba(232,53,111,.08)}
+.s09 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;margin-top:34px}
+.s09 .card h3{margin:0 0 16px;font-size:24px;font-weight:900}
+.s09 .card ul{list-style:none;margin:0;padding:0}
+.s09 .card li{padding:12px 0;border-bottom:1px dashed var(--line);font-size:19px;font-weight:600}
+.s09 .card li:last-child{border-bottom:0}
+.s09 .card small{color:var(--text2);font-weight:500}
+.s09 .bonus{border:2px solid var(--primary)}
+.s09 .note{margin-top:22px;font-size:15px;color:var(--text2)}
+</style>
+<section class="s09">
+  <span class="badge p">확장이전 기념</span>
+  <h2 style="margin-top:14px">지금 신청하면 <span class="hl">이 모든 혜택</span>을 드립니다</h2>
+  <div class="two">
+    <div class="card"><h3>✅ 핵심 혜택</h3><ul>
+      <li>다이어트 체질 무료 상담 <small>· 100% 무료</small></li>
+      <li>대표원장 1:1 맞춤 진맥 &amp; 진단</li>
+      <li>개인 체질에 맞춘 1:1 처방</li>
+    </ul></div>
+    <div class="card bonus"><h3>🎁 추가 혜택 (3개월 이상 패키지)</h3><ul>
+      <li>환 패키지 <small>· 지방분해약침 + 바디리프팅(엑소웨이브)</small></li>
+      <li>한약 패키지 <small>· 지방분해약침 + 듀얼토닝 + 퓨라셀 증정</small></li>
+    </ul></div>
+  </div>
+  <p class="note">* 추가 혜택은 3개월 이상 패키지 구매 시 증정됩니다.</p>
+</section>
+
+<!-- 10 Risk Removal 500 : 흰색, 보장 + FAQ -->
+<style>
+.s10{height:500px}
+.s10 .faq{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%;margin-top:30px}
+.s10 .card b{display:block;font-size:19px;margin-bottom:8px;color:var(--primary)}
+.s10 .card p{margin:0;font-size:16px;color:#4B5563}
+</style>
+<section class="s10 w">
+  <h2>상담만 받으셔도 <span class="hl">괜찮습니다</span></h2>
+  <p class="sub">무료 체질 상담 후 결정하셔도 늦지 않습니다</p>
+  <div class="faq">
+    <div class="card"><b>Q. 저도 효과가 있을까요?</b><p>체질과 몸 상태에 따라 다르기 때문에, 진맥 후 맞춤으로 안내드립니다.</p></div>
+    <div class="card"><b>Q. 시간이 많이 필요한가요?</b><p>신청은 1분이면 충분하고, 내원 일정은 상담 때 편하신 시간으로 조율합니다.</p></div>
+    <div class="card"><b>Q. 부작용은 없나요?</b><p>개인 체질에 맞춘 1:1 처방을 원칙으로 하며, 진료 중 경과를 보며 조정합니다.</p></div>
+  </div>
+</section>
+
+<!-- 11 Comparison 400 : 연한 회색, Without vs With + 선택 질문 -->
+<style>
+.s11{height:400px}
+.s11 .vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;margin:24px 0 20px}
+.s11 .card{padding:22px 28px}
+.s11 .card h3{margin:0 0 10px;font-size:20px}
+.s11 .card li{list-style:none;font-size:18px;font-weight:600}
+.s11 .card ul{margin:0;padding:0}
+.s11 .no h3{color:var(--text2)} .s11 .no li::before{content:"❌ "}
+.s11 .yes{border:2px solid var(--primary)} .s11 .yes h3{color:var(--primary)} .s11 .yes li::before{content:"✅ "}
+.s11 .q{margin:0;font-size:24px;font-weight:900}
+</style>
+<section class="s11 g">
+  <div class="vs">
+    <div class="card no"><h3>혼자 계속한다면</h3><ul><li>굶고 운동해도 반복되는 요요</li><li>체질 모른 채 유행 다이어트</li><li>늘어나는 뱃살 고민</li></ul></div>
+    <div class="card yes"><h3>갱년기 패키지와 함께라면</h3><ul><li>체질 진단 후 1:1 처방</li><li>약침 · 바디리프팅 집중 관리</li><li>대표원장이 끝까지 관리</li></ul></div>
+  </div>
+  <p class="q">어떤 갱년기를 선택하시겠어요?</p>
+</section>
+
+<!-- 12 Target Filter 400 : 흰색, 추천 / 비추천 -->
+<style>
+.s12{height:400px}
+.s12 .vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;margin-top:26px}
+.s12 .card h3{margin:0 0 12px;font-size:21px}
+.s12 .card ul{margin:0;padding:0;list-style:none}
+.s12 .card li{font-size:18px;font-weight:600;margin-bottom:6px}
+.s12 .ok{background:#ECFDF5;border-color:#A7F3D0} .s12 .ok li::before{content:"✔ ";color:#059669}
+.s12 .ng li::before{content:"✕ ";color:var(--text2)} .s12 .ng li{color:var(--text2)}
+</style>
+<section class="s12 w">
+  <h2>이런 분께 추천합니다</h2>
+  <div class="vs">
+    <div class="card ok"><h3>👍 이런 분께 추천</h3><ul><li>갱년기 이후 체중이 늘어난 분</li><li>식사량은 그대로인데 뱃살이 느는 분</li><li>혼자 하는 다이어트에 지친 분</li></ul></div>
+    <div class="card ng"><h3>🙅 이런 분은 비추천</h3><ul><li>단기간 무리한 감량만 원하시는 분</li><li>상담 없이 약만 원하시는 분</li></ul></div>
+  </div>
+</section>
+
+<!-- 13 Final CTA 600 : Primary 그라데이션, 마지막 헤드라인 + 혜택 + 긴급성 + 큰 CTA -->
+<style>
+.s13{height:600px;color:#fff;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dk) 100%)}
+.s13 h2{font-size:52px}
+.s13 .price{margin:18px 0 10px;font-size:22px;opacity:.9}
+.s13 .price s{opacity:.7}
+.s13 .free{margin:0 0 26px;font-size:60px;font-weight:900;line-height:1.2}
+.s13 .free .hl{color:var(--text)}
+.s13 .urg{margin:22px 0 0;font-size:18px;font-weight:700}
+.s13 .end{margin:14px 0 0;font-size:16px;opacity:.85}
+</style>
+<section class="s13">
+  <span class="badge">⏰ 선착순 30명 한정</span>
+  <h2 style="margin-top:18px">지금, 체질부터 확인해 보세요</h2>
+  <p class="price">대표원장 1:1 진맥 &amp; 진단까지</p>
+  <p class="free"><span class="hl">체질 상담 100% 무료</span></p>
+  <span class="btn">무료 체질 상담 신청하기 →</span>
+  <p class="urg">마감 전에 자리를 확보하세요</p>
+  <p class="end">15년의 임상 경험으로, 갱년기 다이어트를 책임지겠습니다.</p>
+</section>
+
+</div></body></html>
