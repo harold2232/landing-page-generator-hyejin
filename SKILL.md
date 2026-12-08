@@ -14,14 +14,14 @@ description: |
 라이브로 검증된 `evtnow /menopause-apply` 페이지를 그대로 템플릿으로 삼아,
 **같은 구조·같은 디자인**으로 새 병원·새 오퍼의 갱년기 랜딩을 만든다.
 AI는 히어로 같은 **사진 슬롯만** 채우고, 카피·레이아웃·폼은 코드로 관리한다.
-그대로 찍으면 기존과 같은 디자인이 나오므로, 새 페이지에는 **디자인 개선 레이어를 기본으로 켠다** (`design.polish`).
+디자인 개선 레이어(`design.polish`)는 **기본 OFF**. 2026-12-08 v2 테스트에서 HS가 기존 디자인이 더 낫다고 판단함 → HS가 요청할 때만 켠다.
 
 ```
 [1] 정보 수집 (대화)          agents/01-intake.md
 [2] 카피 작성 (오하시 B·C형)   agents/02-copy.md        → spec.json 의 sections.* 채움
 [3] 심의 위험 표시 (표시만)    agents/03-compliance.md  → scripts/flag_check.py
 [4] 사진 슬롯 (히어로 먼저)    agents/04-visual.md      → HS 제공 이미지 우선, 생성은 요청 시·크레딧 확인 후
-[5] 디자인 개선 (기본 ON)      agents/06-design-polish.md → AI 템플릿 느낌 제거, 사진·행간·자간 유지
+[5] 디자인 개선 (기본 OFF)     agents/06-design-polish.md → HS 요청 시에만, 사진·행간·자간 유지
 [6] 렌더 + 미리보기 검수       scripts/render.py        → dist/<slug>/
 [7] 웹플로우 구성 (스테이지까지) agents/05-webflow.md    → 기준 페이지 복제 후 교체, 퍼블리시는 HS가
 ```
