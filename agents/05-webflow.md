@@ -29,8 +29,16 @@ API로 폼을 새로 그리면 이 연결이 보장되지 않으므로, **폼·�
 7. **기본 요소 텍스트** (`data_element_tool > set_text`): spec.native 의 상단바 3칸, 관심 항목 라벨, 미니 버튼 문구.
    - 관심 항목 `<option>` 은 DOM 요소라 set_text 가 안 될 수 있다 → 안 되면 HS에게 직접 수정할 위치를 알려준다.
    - 폼 이름(`form.name`)은 `get_settings` 로 키를 확인한 뒤 변경. 안 되면 HS에게 안내.
-8. **확인**: `element_snapshot_tool` 로 본문 임베드를 찍어 보고, 바뀐 곳 목록과 함께 HS에게 보고.
+8. **확인**: 바꾼 임베드들을 라벨(body/hero/style/redirect)을 붙여 `get_settings`(key: code) 한 번에 읽는다 → 결과가 커서 파일로 저장되면
+   `python3 scripts/verify_embeds.py <저장된 파일> dist/<slug>` 로 글자 단위 일치 확인.
+   (`element_snapshot_tool` 은 HS가 디자이너에서 그 페이지를 열어 둔 상태에서만 동작한다.)
 9. **퍼블리시하지 않는다.** "디자이너에서 확인 후 퍼블리시해 주세요"로 마무리.
+
+## 알아둘 것 (2026-12-08 테스트에서 확인)
+- 페이지를 복제해도 **요소 ID 는 그대로**이고 페이지 ID 만 바뀐다 → `references/webflow-base.md` 의 ID 를 component 만 새 페이지 ID 로 바꿔 쓰면 된다.
+- 이 작업공간에서는 웹플로우 에셋 서버(S3)로 직접 업로드가 막혀 있다. 새 이미지는 공개 URL 을 `asset_tool > upload_image_by_url` 로 올리거나, HS가 에셋에 올린 뒤 URL 을 받는다.
+- 히어로 임베드는 기존 사진이 base64 로 들어 있어 1만 자가 넘는다. 고해상도 히어로로 바꿀 때 에셋 URL 로 바꾸면 임베드가 가벼워진다.
+- 공통 스타일 임베드는 바꿀 일이 없으면 그대로 둔다(라이브 원본에는 안 쓰는 옛 히어로 URL 이 한 줄 남아 있지만 영향 없음).
 
 ## 기존 페이지 수정일 때
 4번(복제)을 건너뛰고 해당 페이지에서 5~8번만. 바꾸기 전 현재 임베드 코드를 `dist/<slug>/backup/` 에 저장해 둔다.

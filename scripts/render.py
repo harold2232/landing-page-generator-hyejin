@@ -94,13 +94,14 @@ PREVIEW_SHELL = """<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[미리보기] {title}</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 html,body{{margin:0;background:#e9e6e8;}}
-.pv-frame{{max-width:{maxw};margin:0 auto;background:#fff;min-height:100vh;position:relative;padding-bottom:150px;}}
+.pv-frame{{max-width:{maxw};margin:0 auto;background:#fff;min-height:100vh;position:relative;padding-bottom:80px;}}
 #jt-topbar{{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-items:center;font-family:Pretendard,sans-serif;font-weight:700;}}
-.pv-dock{{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:{maxw};z-index:30;background:#fff;border-radius:18px 18px 0 0;
-  box-shadow:0 -10px 30px -12px rgba(0,0,0,.35);padding:14px 16px 16px;font-family:Pretendard,sans-serif;box-sizing:border-box;}}
+.pv-dock{{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:{maxw};z-index:30;background:#fff;
+  box-shadow:0 -8px 24px -12px rgba(0,0,0,.35);padding:10px 14px 12px;box-sizing:border-box;}}
+#jjang-expand{{display:block;width:100%;height:50px;border-radius:12px;font-family:Pretendard,sans-serif;font-size:17px;cursor:default;}}
 .pv-dock .row{{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-bottom:8px;}}
 .pv-dock label{{display:block;font-size:12px;font-weight:800;color:#241b29;margin-bottom:4px;}}
 .pv-dock .in{{height:40px;border:1px solid #eadde3;border-radius:10px;background:#faf7f8;}}
@@ -115,12 +116,7 @@ html,body{{margin:0;background:#e9e6e8;}}
   <div id="jt-topbar" class="jt-topbar"><span class="jt-topbar-text">{tb_before}</span>&nbsp;<span class="jt-topbar-num">{tb_num}</span><span class="jt-topbar-text">{tb_after}</span></div>
 {body}
 </div>
-<div class="pv-dock">
-  <div class="row"><div><label>이름</label><div class="in"></div></div><div><label>연락처</label><div class="in"></div></div></div>
-  <label>{interest_label}</label><div class="sel">{interest_first} ▾</div>
-  <button id="jjang-submit" type="button">{submit}</button>
-  <p class="pv-note">※ 미리보기용 모형 폼입니다. 실제 폼은 웹플로우 기본 요소로 유지됩니다.</p>
-</div>
+<div class="pv-dock"><button id="jjang-expand" type="button">{mini}</button></div>
 </body></html>
 """
 
@@ -169,9 +165,7 @@ def main() -> None:
         tb_before=nat["topbar"]["before"],
         tb_num=nat["topbar"]["num"],
         tb_after=nat["topbar"]["after"],
-        interest_label=nat["interest_label"],
-        interest_first=(nat["interest_options"] or ["선택"])[0],
-        submit=nat.get("submit_text") or "무료 상담 신청하기",
+        mini=nat.get("mini_button_text") or "신청하고 혜택 받기 >>",
     )
     (out / "preview.html").write_text(preview, encoding="utf-8")
 

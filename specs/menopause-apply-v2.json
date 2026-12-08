@@ -1,0 +1,228 @@
+{
+  "_comment": "v2 테스트: 오하시 B·C 카피 재작성 + AI 히어로. 사실 정보(후기·특허·오퍼·수치)는 기존 그대로.",
+  "meta": {
+    "template": "menopause",
+    "template_version": "1.0.0",
+    "client": "짱한의원",
+    "campaign": "갱년기 패키지"
+  },
+  "page": {
+    "title": "갱년기패키지 신청 v2",
+    "slug": "menopause-apply-v2",
+    "seo_title": "갱년기 패키지 이벤트",
+    "complete_title": "갱년기패키지 땡큐",
+    "complete_slug": "menopause-complete",
+    "complete_path": "/menopause-complete",
+    "complete_seo_title": "신청이 완료되었습니다"
+  },
+  "native": {
+    "_comment": "웹플로우 기본 요소(임베드 밖)라서 렌더가 아니라 웹플로우 도구로 직접 바꾸는 값",
+    "topbar": {
+      "before": "최근 7일 동안",
+      "num": "263명",
+      "after": "이 신청했어요!"
+    },
+    "form_name": "갱년기패키지",
+    "interest_label": "관심있는 다이어트 이벤트",
+    "interest_options": [
+      "프리미엄 한약 다이어트",
+      "갱년기 다이어트 (체질개선)",
+      "고민 부위 집중 다이어트"
+    ],
+    "submit_text": null,
+    "mini_button_text": "신청하고 혜택 받기 >>"
+  },
+  "theme": {
+    "_comment": "현재 템플릿 CSS는 이 값들이 하드코딩된 상태와 동일. 다른 소재 브랜치에서 바꿀 때 기준표로 사용",
+    "font_body": "Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif",
+    "font_hand": "'Nanum Pen Script','Gaegu',cursive",
+    "pk": "#ff5890",
+    "pk_dp": "#e8356f",
+    "pk_vd": "#c41f57",
+    "pk_lt": "#ffd4e2",
+    "pk_bg": "#fff4f8",
+    "ylw": "#ffe08a",
+    "grn": "#12a06a",
+    "ink": "#241b29",
+    "sub": "#7b6a74",
+    "dark": "#0a0a0c",
+    "hero_marker": "#8a1c3c",
+    "mobile_max_width": "414px"
+  },
+  "images": {
+    "_comment": "source: real(병원 제공 실사만) / ai(생성 허용) / either. url이 assets/ 로컬 경로면 렌더 시 data URI로 넣고, http면 그대로 사용",
+    "hero": {
+      "source": "either",
+      "url": "assets/hero_default.jpg",
+      "aspect": "274/224",
+      "position": "center",
+      "note": "v2: AI 히어로 대기 중(Higgsfield 플랜 문제) — 승인 이미지 URL 과 aspect 5/4 로 교체 예정"
+    },
+    "doctor": {
+      "source": "real",
+      "url": "https://s3.amazonaws.com/webflow-prod-assets/66bbfc1286561912b640b3e3/6ad9a1e23c440248ff49e17f_%EC%A7%B1%20%EC%9B%90%EC%9E%A5%EB%8B%98-p-800.png"
+    },
+    "ba": [
+      {
+        "before": "https://s3.amazonaws.com/webflow-prod-assets/66bbfc1286561912b640b3e3/6ad9ce81d83772051548550c_1_%EB%B9%84%ED%8F%AC-p-500.png",
+        "after": "https://s3.amazonaws.com/webflow-prod-assets/66bbfc1286561912b640b3e3/6ad9ce816840b540c0d878b3_1_%EC%95%A0%ED%94%84%ED%84%B0-p-500.png",
+        "position": "center center"
+      },
+      {
+        "before": "https://s3.amazonaws.com/webflow-prod-assets/66bbfc1286561912b640b3e3/6ad99e613dd917470882ce4c_%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%20%EB%B9%84%ED%8F%AC(1).png",
+        "after": "https://s3.amazonaws.com/webflow-prod-assets/66bbfc1286561912b640b3e3/6ad99e6113b81a6e4ef5d7e0_%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%20%EC%95%A0%ED%94%84%ED%84%B0(1).png",
+        "position": "center center"
+      },
+      {
+        "before": "https://s3.amazonaws.com/webflow-prod-assets/66bbfc1286561912b640b3e3/6ad9a5f7ca5cdfe82431dd5c_3_%EB%B9%84%ED%8F%AC-p-500.png",
+        "after": "https://s3.amazonaws.com/webflow-prod-assets/66bbfc1286561912b640b3e3/6ad9a5f8031c20ff198a63f5_97dd8db207d211f51e1309f7ad328a51_3_%EC%95%A0%ED%94%84%ED%84%B0-p-800.png",
+        "position": "center 20%"
+      }
+    ],
+    "_ba_rule": "B/A·원장·후기 사진은 반드시 병원이 제공한 실제 자료. AI 생성 금지"
+  },
+  "sections": {
+    "hero": {
+      "enabled": true,
+      "line1": "먹는 양은 그대로인데",
+      "key": "뱃살만",
+      "line3": "늘었다면, 몸이 변한 거예요."
+    },
+    "benefit": {
+      "enabled": true,
+      "badge": "100%<br>무료!",
+      "limit": "선착순 30명 한정",
+      "offer": "갱년기 체질 무료 상담",
+      "addon": "+ 대표원장 <em>1:1 맞춤 진맥&amp;진단</em>까지!",
+      "packages_title": "확장이전 <em>추가혜택</em>",
+      "packages": [
+        {
+          "icon": "pills",
+          "title": "환 패키지",
+          "items": [
+            "지방분해약침",
+            "바디리프팅<small>(엑소웨이브)</small>"
+          ]
+        },
+        {
+          "icon": "pot",
+          "title": "한약 패키지",
+          "items": [
+            "지방분해약침",
+            "듀얼토닝",
+            "퓨라셀 증정"
+          ]
+        }
+      ],
+      "note": "* 3개월 이상 패키지 구매 시 증정됩니다."
+    },
+    "mechanism": {
+      "enabled": true,
+      "title": "같은 양을 먹어도<br><em>더 태우는 몸</em>으로",
+      "desc": "처방 약재가 교감신경에 작용해<br><b>열 생성과 에너지 소비를 돕습니다.</b>",
+      "graph_title": "쓰는 에너지는 늘리고 <em>쌓이는 지방은 줄이도록</em>",
+      "legend_up": "에너지 소비 ▲",
+      "legend_down": "체지방 ▼",
+      "graph_aria": "체지방이 에너지로 소비되는 개념 그래프",
+      "xaxis": [
+        "약재 작용",
+        "열 생성",
+        "에너지 소비"
+      ],
+      "donut_title": "기초대사량 증가",
+      "donut_before_cap": "기존",
+      "donut_before_label": "한약 복용 전",
+      "donut_after_cap": "▲ 증가",
+      "donut_after_label": "한약 복용 후"
+    },
+    "insulin": {
+      "enabled": true,
+      "title": "먹어도 <em>쉽게 쌓이지 않게</em>",
+      "desc": "혈당·인슐린을 잡아 <b>지방 축적을 줄입니다.</b>",
+      "rows": [
+        {
+          "label": "혈당 상승 폭",
+          "before_w": "84%",
+          "before_tag": "높음",
+          "after_w": "36%",
+          "after_tag": "낮음"
+        },
+        {
+          "label": "인슐린",
+          "before_w": "78%",
+          "before_tag": "높음",
+          "after_w": "32%",
+          "after_tag": "낮음"
+        },
+        {
+          "label": "지방 축적 경향",
+          "before_w": "82%",
+          "before_tag": "높음",
+          "after_w": "26%",
+          "after_tag": "낮음"
+        }
+      ],
+      "before_label": "복용 전",
+      "after_label": "복용 후"
+    },
+    "patent": {
+      "enabled": true,
+      "title": "특허 받은 약재로<br><em>부작용 부담 최소화</em>",
+      "desc": "개인 체질에 맞춘 <b>1:1 처방</b>을 원칙으로 합니다",
+      "cert_title": "Certified Technology",
+      "cert_sub": "대한민국 특허청 인증 기술",
+      "rows": [
+        {
+          "k": "특허 등록",
+          "v": "제10-2758758호",
+          "status": "등록 완료",
+          "on": true
+        },
+        {
+          "k": "특허 출원",
+          "v": "제10-2023-0065086호",
+          "status": "심사 진행 중",
+          "on": false
+        }
+      ]
+    },
+    "reviews": {
+      "enabled": true,
+      "eyebrow": "실제 내원 고객",
+      "title": "REAL <em>후기</em>",
+      "items": [
+        {
+          "side": "l",
+          "title": "60대도 늦지 않았어요",
+          "body": "나이 때문에 망설였는데 친절하게 설명해주시고 제 나이에 맞는 <mark>무리 없는 코스를 추천</mark>해주셨습니다. 몸도 가벼워지고 얼굴도 환해진 느낌이라 매우 만족합니다.",
+          "by": "한○○ 님 · 61세",
+          "tag": "복합 케어"
+        },
+        {
+          "side": "r",
+          "title": "출산 후 8kg, 드디어 빠졌어요",
+          "body": "둘째 출산 후 1년이 지나도 안 빠지던 살이 비움-태움-채움 3단계로 <strong>두 달 만에 8kg 감량</strong>했어요. 무엇보다 <mark>굶지 않고 건강하게 빠진 게</mark> 가장 만족스럽습니다.",
+          "by": "김○○ 님 · 34세",
+          "tag": "다이어트"
+        },
+        {
+          "side": "l",
+          "title": "갱년기 뱃살, 처음으로 빠졌습니다",
+          "body": "폐경 후 아무리 운동해도 안 빠지던 뱃살이 한약 먹으면서 <mark>정말 빠지기 시작했어요</mark>. 원장님이 갱년기 몸 상태를 너무 잘 이해해주셔서 안심하고 받았습니다.",
+          "by": "이○○ 님 · 52세",
+          "tag": "다이어트"
+        }
+      ]
+    },
+    "ba": {
+      "enabled": true,
+      "title": "회원님들의 <em>4주간의 변화</em>",
+      "sub": "BEFORE &rarr; AFTER"
+    },
+    "closing": {
+      "enabled": true,
+      "sign": "15년의 임상 경험으로,<br><em>갱년기 다이어트를 책임지겠습니다</em>",
+      "mark": "THANK YOU"
+    }
+  }
+}
